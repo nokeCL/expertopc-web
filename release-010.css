@@ -1,7 +1,6 @@
 .studio-release--010{scroll-margin-top:100px}
 .studio-release-010-cover{margin:22px 0}
 .studio-release-010-cover img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #b1914e55}
-.studio-release-010-cover figcaption{font-size:.75rem;color:#a5a7bb;margin-top:8px;line-height:1.6}
 .studio-release-010-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
 .studio-release-010-games article{min-width:0;padding:20px;border:1px solid #8d8faa33;border-radius:16px;background:#ffffff04}
 .studio-release-010-games h3{margin-top:0}

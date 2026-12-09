@@ -20,10 +20,13 @@ test('0.10 is the current milestone in all 18 languages while historical article
  assert.doesNotMatch(html,/gridmate-chess\.(pages\.dev|vercel\.app)/);
  assert.ok(html.includes('https://gridmatechess.com/app/leaderboard?ranking=checkmate'));
 });
-test('the creator cover is preserved as a proportioned local image and virtual currency is visible',()=>{
+test('the cover is preserved without an attribution caption and GridCoins integration is clear',()=>{
  const png=readFileSync(new URL('./gridmate-010-holly-grove.png',import.meta.url));
  assert.equal(png.readUInt32BE(16),1672);assert.equal(png.readUInt32BE(20),941);
  assert.ok(html.includes('src="/gridmate-010-holly-grove.png" width="1672" height="941" loading="lazy"'));
  assert.ok(html.includes('src="/gridcoin.webp"'));
+ assert.doesNotMatch(html,/<figcaption[^>]*release010PosterAlt|shared GridCoins|supplied by the creator/);
+ assert.match(release010Copy.es.body,/GridCoins integrados en los juegos/);
+ assert.match(release010Copy.en.body,/GridCoins integrated into the games/);
  assert.match(readFileSync(new URL('./release-010.css',import.meta.url),'utf8'),/height:auto/);
 });
