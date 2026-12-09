@@ -3,6 +3,7 @@ import { playerRelease071 } from './gridmate-beta-071.mjs';
 import { release080Copy } from './gridmate-beta-080.mjs';
 import {gridmateStory} from './gridmate-story.mjs';
 import {donationCopy} from './donation-copy.mjs';
+import {release010Copy} from './gridmate-release-010.mjs';
 
 export const languages = [
   { code: "en", dir: "ltr" }, { code: "es", dir: "ltr" },
@@ -629,6 +630,15 @@ for (const [code, copy] of Object.entries(release080Copy)) {
     chessUpdateTitle: copy.title,
     chessUpdateCopy: copy.body,
     ...Object.fromEntries(Object.entries(copy).map(([key, value]) => ['release080' + key[0].toUpperCase() + key.slice(1), value])),
+  });
+}
+
+for (const [code, copy] of Object.entries(release010Copy)) {
+  Object.assign(translations[code], {
+    chessStage: translations[code].chessStage.replace(/0\.\d+\.\d+/g, '0.10'),
+    chessUpdateTitle: copy.title, chessUpdateCopy: copy.body, chessNextMilestone: copy.next,
+    projectCopy: copy.online,
+    ...Object.fromEntries(Object.entries(copy).map(([key,value])=>['release010'+key[0].toUpperCase()+key.slice(1),value])),
   });
 }
 

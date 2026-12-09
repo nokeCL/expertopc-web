@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { languages, translations, applyLanguage } from './translations.mjs';
 import { release080Copy } from './gridmate-beta-080.mjs';
+import {release010Copy} from './gridmate-release-010.mjs';
 import { playerRelease071 } from './gridmate-beta-071.mjs';
 import { release061Copy } from './gridmate-beta-061.mjs';
 import { donationCopy, DONATION_LINKS, getDonationCopy } from './donation-copy.mjs';
@@ -29,9 +30,9 @@ test('the separate 0.8.0 module mirrors every field in all 18 languages without 
       assert.equal(translations[code][prefixed(key)], value);
       if (code !== 'en') assert.notEqual(value, release080Copy.en[key], `${code}.${key}: no English fallback`);
     }
-    assert.equal(translations[code].chessUpdateTitle, copy.title);
-    assert.equal(translations[code].chessUpdateCopy, copy.body);
-    assert.match(translations[code].chessStage, /0\.8\.0/);
+    assert.equal(translations[code].chessUpdateTitle, release010Copy[code].title);
+    assert.equal(translations[code].chessUpdateCopy, release010Copy[code].body);
+    assert.match(translations[code].chessStage, /0\.10/);
     for (const [key, value] of Object.entries(playerRelease071[code])) assert.equal(translations[code]['release071' + key[0].toUpperCase() + key.slice(1)], value);
     assert.equal(translations[code].releaseTitle, release061Copy[code].title);
     assert.equal(translations[code].releaseImageAlt, release061Copy[code].imageAlt);
@@ -39,10 +40,10 @@ test('the separate 0.8.0 module mirrors every field in all 18 languages without 
 });
 
 test('header, project milestone and new article use 0.8.0 dated October 29, with older articles preserved', () => {
-  assert.match(html, /href="#gridmate-080-news">GridMate · 0\.8\.0<\/a>/);
+  assert.match(html, /href="#gridmate-010-news">GridMate · 0\.10<\/a>/);
   const project = /<article class="project-card">[\s\S]*?<\/article>/.exec(html)[0];
-  assert.match(project, /Public Beta 0\.8\.0/);
-  assert.match(project, /datetime="2026-10-29"/);
+  assert.match(project, /Public Beta 0\.10/);
+  assert.match(project, /datetime="2026-12-09"/);
   assert.match(article, /BETA 0\.8\.0/);
   assert.match(article, /datetime="2026-10-29"/);
   assert.ok(html.indexOf('id="gridmate-080-news"') < html.indexOf('id="gridmate-news"'));
@@ -75,7 +76,7 @@ test('the same English poster is local, responsive and disclosed in each locale'
 });
 
 test('release destinations and all three exact donation links stay explicit and safe', () => {
-  const destinations = ['https://gridmate-chess.pages.dev/app/play', 'https://gridmate-chess.pages.dev/app/updates'];
+  const destinations = ['https://gridmatechess.com/app/play', 'https://gridmatechess.com/app/updates'];
   for (const url of destinations) assert.ok(article.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`));
   assert.deepEqual(DONATION_LINKS.map(link => link.url), ['https://streamelements.com/nokecl/tip', 'https://ceneka.net/nokecl', 'https://x.la/@nokecl']);
   assert.deepEqual(DONATION_LINKS.map(link => link.id), ['streamElements', 'ceneka', 'xsolla']);

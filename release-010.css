@@ -1,0 +1,14 @@
+.studio-release--010{scroll-margin-top:100px}
+.studio-release-010-cover{margin:22px 0}
+.studio-release-010-cover img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #b1914e55}
+.studio-release-010-cover figcaption{font-size:.75rem;color:#a5a7bb;margin-top:8px;line-height:1.6}
+.studio-release-010-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.studio-release-010-games article{min-width:0;padding:20px;border:1px solid #8d8faa33;border-radius:16px;background:#ffffff04}
+.studio-release-010-games h3{margin-top:0}
+.studio-release-010-games a{display:inline-block;margin-inline-end:14px;margin-block:6px}
+.studio-release-010-games small{display:block;color:#a5a7bb;line-height:1.6}
+.studio-release-010-coins{display:flex;gap:16px;padding:20px;margin-block:22px;border:1px solid #d1a24766;border-radius:16px;background:#d1a24709}
+.studio-release-010-coins img{flex:0 0 auto;width:44px;height:44px;object-fit:contain}
+.studio-release-010-coins h3{margin:0 0 10px}
+.studio-release-010-coins p{margin:0;line-height:1.8}
+@media(max-width:600px){.studio-release-010-games{grid-template-columns:1fr}.studio-release-010-coins{padding:15px;gap:12px}.studio-release-010-coins img{width:32px;height:32px}}

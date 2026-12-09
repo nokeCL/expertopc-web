@@ -2,6 +2,8 @@
 
 Sitio público y genérico del estudio independiente Noke Games.
 
+Actualización GridMate 0.10: el anuncio vigente está en `#gridmate-010-news`, con los dos minijuegos, la campaña de Navidad, Frontline Soldiers, GridCoins y cuatro clasificaciones. `gridmate-release-010.mjs` comparte exactamente el texto de la app en los 18 idiomas. La portada Holly Grove aportada se conserva como PNG local. Los enlaces de GridMate usan `gridmatechess.com`; Checkmate Move en GamePix queda pendiente de su enlace oficial. Los artículos anteriores y el formulario de contacto se conservan.
+
 ## Etapas públicas de los proyectos
 
 La sección de proyectos muestra una ruta común de cinco etapas para comunicar
