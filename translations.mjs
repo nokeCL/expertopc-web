@@ -4,6 +4,7 @@ import { release080Copy } from './gridmate-beta-080.mjs';
 import {gridmateStory} from './gridmate-story.mjs';
 import {donationCopy} from './donation-copy.mjs';
 import {release010Copy} from './gridmate-release-010.mjs';
+import {release011Copy} from './gridmate-release-011.mjs';
 
 export const languages = [
   { code: "en", dir: "ltr" }, { code: "es", dir: "ltr" },
@@ -635,8 +636,7 @@ for (const [code, copy] of Object.entries(release080Copy)) {
 
 for (const [code, copy] of Object.entries(release010Copy)) {
   Object.assign(translations[code], {
-    chessStage: translations[code].chessStage.replace(/0\.\d+\.\d+/g, '0.10'),
-    chessUpdateTitle: copy.title, chessUpdateCopy: copy.body, chessNextMilestone: copy.next,
+    chessNextMilestone: copy.next,
     projectCopy: copy.online,
     ...Object.fromEntries(Object.entries(copy).map(([key,value])=>['release010'+key[0].toUpperCase()+key.slice(1),value])),
   });
@@ -646,6 +646,14 @@ const storageKey = "nokegames.language";
 for(const [code,story] of Object.entries(gridmateStory)){
  Object.assign(translations[code],Object.fromEntries(Object.entries(story).map(([key,value])=>['story'+key[0].toUpperCase()+key.slice(1),value])));
 }
+for (const [code, copy] of Object.entries(release011Copy)) {
+  Object.assign(translations[code], {
+    chessStage: translations[code].chessStage.replace(/0\.\d+\.\d+/g, '0.11'),
+    chessUpdateTitle: copy.title, chessUpdateCopy: copy.body,
+    ...Object.fromEntries(Object.entries(copy).map(([key,value])=>['release011'+key[0].toUpperCase()+key.slice(1),value])),
+  });
+}
+
 const supportedCodes = new Set(languages.map(({ code }) => code));
 for(const [code,copy] of Object.entries(donationCopy)){
  Object.assign(translations[code],Object.fromEntries(Object.entries(copy).map(([key,value])=>['donation'+key[0].toUpperCase()+key.slice(1),value])));
