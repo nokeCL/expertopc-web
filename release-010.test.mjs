@@ -4,17 +4,20 @@ import {readFileSync} from 'node:fs';
 import {translations,languages} from './translations.mjs';
 import {release011Copy} from './gridmate-release-011.mjs';
 import {release010Copy,SOLITAIRE_GAMEPIX_URL,CHECKMATE_GAMEPIX_URL} from './gridmate-release-010.mjs';
-const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
-test('0.11 is the current milestone in all 18 languages while historical articles remain',()=>{
+const html=readFileSync(new URL('./archivo.html',import.meta.url),'utf8');
+test('the archive preserves 0.11 and 0.10 in all 18 languages alongside earlier articles',()=>{
  assert.equal(languages.length,18);
  for(const {code} of languages){
   const c=release010Copy[code];assert.ok(c);
   for(const [key,value] of Object.entries(c))assert.equal(translations[code]['release010'+key[0].toUpperCase()+key.slice(1)],value);
-  assert.equal(translations[code].chessUpdateTitle,release011Copy[code].title);assert.equal(translations[code].chessUpdateCopy,release011Copy[code].body);
-  assert.match(translations[code].chessStage,/0\.11/);
+  for(const [key,value] of Object.entries(release011Copy[code]))assert.equal(translations[code]['release011'+key[0].toUpperCase()+key.slice(1)],value);
  }
  assert.ok(html.indexOf('id="gridmate-010-news"')<html.indexOf('id="gridmate-080-news"'));
- for(const id of ['gridmate-080-news','gridmate-news','gridmate-061-news'])assert.ok(html.includes(`id="${id}"`));
+ for(const id of ['gridmate-011-news','gridmate-010-news','gridmate-080-news','gridmate-news','gridmate-061-news']) {
+  assert.ok(html.includes(`id="${id}"`));
+  assert.ok(html.includes(`href="#${id}"`));
+ }
+ assert.match(html,/GRIDMATE CHESS · 0\.11 · <time datetime="2026-12-21"/);
  assert.ok(html.includes('datetime="2026-12-09"'));
  assert.equal(SOLITAIRE_GAMEPIX_URL,'https://www.gamepix.com/play/gridmate-solitaire');assert.equal(CHECKMATE_GAMEPIX_URL,null);
  assert.doesNotMatch(html,/gamepix\.com\/play\/[^" ]*checkmate/);

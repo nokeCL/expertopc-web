@@ -1,56 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090a10" />
-    <meta
-      name="description"
-      content="Noke Games es un estudio independiente chileno que crea prototipos jugables con identidad, claridad y una razón para existir."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nokegames.vercel.app/" />
-    <meta property="og:title" content="Noke Games — Juegos con una razón para existir" />
-    <meta
-      property="og:description"
-      content="Un pequeño estudio independiente creando juegos claros, honestos y memorables."
-    />
-    <meta property="og:image" content="https://nokegames.vercel.app/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Noke Games — Juegos con una razón para existir" />
-    <meta
-      name="twitter:description"
-      content="Un pequeño estudio independiente creando juegos claros, honestos y memorables."
-    />
-    <meta name="twitter:image" content="https://nokegames.vercel.app/og.png" />
-    <title>Noke Games — Juegos con una razón para existir</title>
-    <link rel="canonical" href="https://nokegames.vercel.app/" />
-    <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/release-010.css" />
-    <link rel="stylesheet" href="/release-011.css" />
-    <link rel="stylesheet" href="/release-061.css" />
-    <link rel="stylesheet" href="/gridmate-story.css" />
-    <link rel="stylesheet" href="/donation-links.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101113">
+    <title>Noke Games | GridMate Chess y minijuegos</title>
+    <meta name="description" content="Somos la fábrica de juegos detrás de GridMate Chess. Juega al ajedrez con amigos y descubre los seis minijuegos de Noke Games.">
+    <link rel="canonical" href="https://nokegames.vercel.app/">
+    <link rel="icon" href="/art/noke.png" type="image/png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nokegames.vercel.app/">
+    <meta property="og:title" content="Noke Games | GridMate Chess y minijuegos">
+    <meta property="og:description" content="Descubre GridMate Chess y sus minijuegos en la fábrica de juegos de Noke Games.">
+    <meta property="og:image" content="https://nokegames.vercel.app/gridmate-061-scene.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/art/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/studio.css">
+    <script type="module" src="/studio.mjs"></script>
   </head>
-  <body>
-    <div class="ambient ambient--one" aria-hidden="true"></div>
-    <div class="ambient ambient--two" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <a class="brand" href="#inicio" aria-label="Noke Games, inicio" data-i18n-aria="brandHomeAria">
-        <span class="brand-mark" aria-hidden="true"><span>N</span></span>
-        <span>NOKE <strong>GAMES</strong></span>
-      </a>
-      <nav class="site-nav" aria-label="Navegación principal" data-i18n-aria="navAria">
-        <a href="#intencion" data-i18n="navPurpose">Estudio</a>
-        <a href="#proyectos" data-i18n="navProjects">Proyectos</a>
-        <a href="#gridmate-011-news">GridMate · 0.11</a>
-        <a href="#contacto" data-i18n="navContact">Contacto</a>
+<body id="inicio">
+  <header class="mast">
+    <div class="wrap topbar">
+      <a href="#inicio" aria-label="Noke Games, inicio" data-i18n-aria="brandHomeAria" class="brand" dir="ltr">
+          <span class="mark"><img src="/art/noke.png" width="1024" height="1024" alt=""></span>
+          <span>NOKE<small>GAMES</small></span>
+        </a>
+      <nav id="sections" data-i18n-aria="navAria" aria-label="Navegación principal">
+        <a href="#inicio" dir="ltr" aria-current="location">GridMate Chess</a>
+        <a href="#minijuegos" data-i18n="games">Minijuegos</a>
+        <a href="#gridcoins">GridCoins</a>
+        <a href="#estudio" data-i18n="studio">Estudio</a>
       </nav>
-      <div class="header-actions">
-        <span class="header-note" data-i18n="headerNote">Estudio independiente · Chile</span>
-        <div class="language-selector">
-          <label for="language-select" data-i18n="languageLabel">Idioma</label>
+      <div class="tools">
+        <div class="language"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
           <select id="language-select" aria-label="Seleccionar idioma" data-i18n-aria="languageAria">
             <option value="en" lang="en">English</option>
             <option value="es" lang="es">Español</option>
@@ -71,341 +53,156 @@
             <option value="ja" lang="ja">日本語</option>
             <option value="ko" lang="ko">한국어</option>
           </select>
+          <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <a class="button mini" href="#contacto"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span data-i18n="contactHeading">Contacto</span></a>
+        <button class="burger" type="button" aria-controls="sections" aria-expanded="false" data-i18n-aria="menu" aria-label="Menú"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="game-title">
+      <div class="wrap hero-content">
+        <div class="pitch">
+          <p class="special"><svg class="icon i-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 7 1-5 5 1.2 7-6.3-3.4-6.3 3.4 1.2-7-5-5 7-1Z" fill="currentColor" stroke-width="1.5"/></svg><span data-i18n="houseSpecial">Especial de la casa</span></p>
+          <h1 id="game-title" dir="ltr">GridMate <span>Chess</span></h1>
+          <p class="lede" data-i18n="heroLead">Juega al ajedrez con amigos, desafía a la computadora y personaliza tu tablero. En la web y en Discord.</p>
+          <div class="actions">
+            <a href="https://gridmatechess.com/app/play" data-gridmate class="button primary"><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a1.2 1.2 0 0 1 1.85-1L21 11a1.1 1.1 0 0 1 0 2L6.85 21A1.2 1.2 0 0 1 5 20Z" fill="currentColor" stroke="none"/></svg><span data-i18n="playNow">Jugar ahora</span></a>
+            <a href="#minijuegos" class="button"><svg class="icon i-grid" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg><span data-i18n="exploreGames">Ver minijuegos</span></a>
+          </div>
+        </div>
+        <div class="showcase" aria-hidden="true" dir="ltr">
+          <div class="orbit"></div>
+          <img class="piece king" src="/art/bk.png" alt="" fetchpriority="high">
+          <img class="piece black" src="/art/bp.png" alt="">
+          <img class="piece horse" src="/art/wn.png" alt="" fetchpriority="high">
+          <img class="piece white" src="/art/wp.png" alt="">
+          <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+          <span class="rays"></span>
         </div>
       </div>
-    </header>
-
-    <main id="inicio">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">PEQUEÑO ESTUDIO, PROTOTIPOS VIVOS</span></p>
-          <h1 data-i18n="heroTitle">Jugamos con ideas hasta que se vuelven partidas.</h1>
-          <p class="hero-lede" data-i18n="heroLede">
-            Noke Games es un estudio independiente chileno que crea juegos pequeños,
-            claros y con carácter: primero se sienten bien, después crecen.
-          </p>
-          <div class="status-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="heroStatus">Construyendo nuestro primer catálogo en público</span>
+    </section>
+    <div class="checks" aria-hidden="true"></div>
+    <section class="wrap catalog" id="minijuegos" aria-labelledby="game-menu">
+      <div class="section-heading">
+        <h2 id="game-menu"><svg class="icon i-game" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8c3 0 4.2 2 5 5l1.4 6.8c.6 3.3-2.8 4.1-4.7 2.3L15 16H9l-2.7 3.1c-1.9 1.8-5.3 1-4.7-2.3L3 10c.8-3 2-5 5-5Z" fill="var(--gold)" stroke-width="1.8"/><path d="M6 11h4M8 9v4M15 12h.1M18 10h.1" /></svg><span data-i18n="games">Minijuegos</span></h2>
+        <a href="https://gridmatechess.com/app/minigames" class="inline-link" data-gridmate><span data-i18n="allGames">Ver todos</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="game-grid">
+        <a class="game checkers" href="https://gridmatechess.com/app/minigames/checkers" data-gridmate aria-labelledby="checkers-name checkers-play">
+          <div class="cover">
+            <img class="cover-art" src="/art/damas.webp" alt="" width="800" height="450" loading="lazy">
           </div>
-        </div>
-
-        <div class="studio-object" aria-hidden="true">
-          <div class="object-header">
-            <span></span><span></span><span></span>
-            <small>NOKE / PLAYGROUND</small>
+          <div class="card-content">
+            <h3 id="checkers-name" data-i18n="checkersTitle">Damas</h3>
+            <p data-i18n="checkers">Juega en línea con amigos de la web y Discord.</p>
+            <span class="card-action" id="checkers-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
           </div>
-          <div class="object-stage">
-            <div class="pixel-cluster pixel-cluster--one"><i></i><i></i><i></i><i></i></div>
-            <div class="pixel-cluster pixel-cluster--two"><i></i><i></i><i></i><i></i></div>
-            <span class="orbit orbit--one"></span>
-            <span class="orbit orbit--two"></span>
-            <div class="object-core"><span>N</span></div>
+        </a>
+        <a class="game pets" href="https://gridmatechess.com/app/minigames/pets-play-chess" data-gridmate aria-labelledby="pets-name pets-play">
+          <div class="cover">
+            <img class="cover-art" src="/art/pets.webp" alt="" width="800" height="450" loading="lazy">
           </div>
-          <div class="object-footer">
-            <span data-i18n="objectIdeas">Ideas</span><span data-i18n="objectGame">Juego</span><span data-i18n="objectCommunity">Comunidad</span>
+          <div class="card-content">
+            <h3 id="pets-name" dir="ltr">Pets Play Chess?!</h3>
+            <p data-i18n="pets">Enfréntate a ocho mascotas en un torneo de ajedrez que dura toda la noche.</p>
+            <span class="card-action" id="pets-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
           </div>
-        </div>
-      </section>
-
-      <section id="intencion" class="purpose-section" aria-labelledby="purpose-title">
-        <div class="purpose-heading">
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="purposeEyebrow">NUESTRA FORMA</span></p>
-          <h2 id="purpose-title" data-i18n="purposeTitle">No hacemos discursos. Hacemos juegos que se entienden jugando.</h2>
-        </div>
-        <div class="purpose-copy">
-          <p data-i18n="purposeCopy">
-            Cuando decimos que un juego tiene intención, hablamos de dirección, no de solemnidad. Cada prototipo parte de una pregunta sencilla: qué debería sentir la persona al jugar. Desde ahí elegimos reglas, ritmo, interfaz y límites. Si algo no ayuda a que la partida sea más clara, más tensa o más memorable, no entra.
-          </p>
-          <strong data-i18n="purposeClosing">La idea manda, pero la diversión tiene la última palabra.</strong>
-        </div>
-      </section>
-
-      <section id="proyectos" class="project-section" aria-labelledby="project-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="projectEyebrow">EN DESARROLLO</span></p>
-            <h2 id="project-title" data-i18n="projectTitle">Nuestros proyectos.</h2>
+        </a>
+        <a class="game solitaire" href="https://gridmatechess.com/app/minigames/solitaire" data-gridmate aria-labelledby="solitaire-name solitaire-play">
+          <div class="cover">
+            <img class="cover-art" src="/art/solitaire.webp" alt="" width="800" height="450" loading="lazy">
           </div>
-          <p data-i18n="projectIntro">Mostramos cada proyecto con su etapa real, lo que cambió y el siguiente hito importante.</p>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-identity">
-              <span class="project-mark project-mark--gridmate" aria-hidden="true">
-                <img src="/gridmate-061-icon.png" width="64" height="64" alt="" />
-              </span>
-              <div>
-                <span class="project-status" data-i18n="projectStatus">En desarrollo activo</span>
-                <h3>GridMate Chess</h3>
-                <p lang="en" dir="ltr">Your Board. Your Pieces. Your Game.</p>
-              </div>
-            </div>
-            <p class="project-copy" data-i18n="projectCopy">
-              Una experiencia de ajedrez rápida, multilingüe y sin distracciones,
-              diseñada para jugar con claridad desde cualquier dispositivo.
-            </p>
-            <section class="project-progress project-progress--milestone" aria-label="Progreso de GridMate Chess" data-i18n-aria="chessProgressAria">
-              <div class="progress-heading">
-                <span data-i18n="currentStageLabel">Etapa actual</span>
-                <strong data-i18n="chessStage">Stage 4 of 5 · Public Beta 0.11</strong>
-              </div>
-              <div class="stage-track" aria-hidden="true">
-                <span class="stage-segment stage-segment--complete"></span>
-                <span class="stage-segment stage-segment--complete"></span>
-                <span class="stage-segment stage-segment--complete"></span>
-                <span class="stage-segment stage-segment--current"></span>
-                <span class="stage-segment"></span>
-              </div>
-              <p class="progress-update">
-                <span data-i18n="currentUpdateLabel">Ahora</span>
-                <strong data-i18n="chessUpdateTitle">Make every move your own</strong>
-                <span data-i18n="chessUpdateCopy">GridMate Chess 0.11 brings piece animations, an angled board view and two Christmas gifts.</span>
-              </p>
-              <div class="progress-footer">
-                <span class="updated-at"><span data-i18n="updatedLabel">Updated</span> · <time datetime="2026-12-21" data-i18n-date>21 Dec 2026</time></span>
-              </div>
-            </section>
-            <a href="https://gridmatechess.com/" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="projectLink">Conocer GridMate Chess</span> <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-
-          <article class="project-card project-card--fwd">
-            <div class="project-identity">
-              <span class="project-mark project-mark--fwd" aria-hidden="true">
-                <strong>FWD</strong><small>OPERATORS</small>
-              </span>
-              <div>
-                <span class="project-status" data-i18n="projectStatus">En desarrollo activo</span>
-                <h3>FWD OPERATORS</h3>
-                <p data-i18n="fwdTagline">Manda más allá del frente.</p>
-              </div>
-            </div>
-            <p class="project-copy" data-i18n="fwdCopy">
-              Gestión táctica de especialistas e incursiones autónomas donde la preparación y las consecuencias importan.
-            </p>
-            <section class="project-progress" aria-label="Progreso de FWD OPERATORS" data-i18n-aria="fwdProgressAria">
-              <div class="progress-heading">
-                <span data-i18n="currentStageLabel">Etapa actual</span>
-                <strong data-i18n="fwdStage">Etapa 1 de 5 · Preproducción</strong>
-              </div>
-              <div class="stage-track" aria-hidden="true">
-                <span class="stage-segment stage-segment--current"></span>
-                <span class="stage-segment"></span>
-                <span class="stage-segment"></span>
-                <span class="stage-segment"></span>
-                <span class="stage-segment"></span>
-              </div>
-              <p class="progress-update">
-                <span data-i18n="currentUpdateLabel">Ahora</span>
-                <strong data-i18n="fwdUpdateTitle">Dirección y sistemas base</strong>
-                <span data-i18n="fwdUpdateCopy">Estamos definiendo la identidad, los operadores y la estructura de las incursiones tácticas.</span>
-              </p>
-              <div class="progress-footer">
-                <span><b data-i18n="nextMilestoneLabel">Próximo hito</b> · <span data-i18n="fwdNextMilestone">Primer prototipo jugable</span></span>
-                <span class="updated-at"><span data-i18n="updatedLabel">Actualizado</span> · <time datetime="2026-08-06" data-i18n-date>6 ago 2026</time></span>
-              </div>
-            </section>
-            <a href="https://fwd-operators.vercel.app/" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="fwdLink">Conocer FWD OPERATORS</span> <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <section id="gridmate-011-news" class="studio-release studio-paper" aria-labelledby="release-011-title">
+          <div class="card-content">
+            <h3 id="solitaire-name" dir="ltr">Solitaire</h3>
+            <p data-i18n="solitaire">Captura una pieza en cada jugada hasta que quede solo una.</p>
+            <span class="card-action" id="solitaire-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="game checkmate" href="https://gridmatechess.com/app/minigames/checkmate-move" data-gridmate aria-labelledby="checkmate-name checkmate-play">
+          <div class="cover">
+            <img class="cover-art" src="/art/arena.webp" alt="" width="800" height="450" loading="lazy">
+            <img class="cover-logo" src="/art/checkmate.webp" alt="" loading="lazy">
+          </div>
+          <div class="card-content">
+            <h3 id="checkmate-name" dir="ltr">Checkmate Move</h3>
+            <p data-i18n="checkmate">Resuelve mates en una o dos jugadas con blancas y negras.</p>
+            <span class="card-action" id="checkmate-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="game frontline" href="https://gridmatechess.com/app/minigames/frontline-soldiers" data-gridmate aria-labelledby="frontline-name frontline-play">
+          <div class="cover">
+            <img class="cover-art" src="/art/front.webp" alt="" width="800" height="450" loading="lazy">
+            <img class="cover-logo" src="/art/frontline.webp" alt="" loading="lazy">
+          </div>
+          <div class="card-content">
+            <h3 id="frontline-name" dir="ltr">Frontline Soldiers</h3>
+            <p data-i18n="frontline">Juega ocho desafíos de ajedrez contra la CPU.</p>
+            <span class="card-action" id="frontline-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="game march" href="https://gridmatechess.com/app/minigames/kings-march" data-gridmate aria-labelledby="march-name march-play">
+          <div class="cover">
+            <img class="cover-art" src="/art/march.webp" alt="" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card-content">
+            <h3 id="march-name" data-i18n="marchTitle">La marcha del rey</h3>
+            <p data-i18n="march">Guía al rey por 20 etapas, libera a tus aliados y recupera la fortaleza.</p>
+            <span class="card-action" id="march-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section id="gridcoins" class="wrap coin-shop" aria-labelledby="coin-title">
+      <div>
+        <h2 id="coin-title">GridCoins</h2>
+        <p data-i18n="coinsLead">Personaliza tus piezas y tableros o usa pistas en los minijuegos.</p>
+        <a class="button primary" href="https://gridmatechess.com/app/gridcoins" data-gridmate><span data-i18n="buyCoins">Comprar GridCoins</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <small data-i18n="coinsSignIn">Inicia sesión en GridMate para comprar y comprobar el precio final en Xsolla.</small>
+      </div>
+      <img src="/art/mountain.webp" alt="" loading="lazy">
+    </section>
+    <section class="studio" id="estudio" aria-labelledby="studio-title">
+      <div class="wrap two-cols">
         <div>
-          <p class="eyebrow">GRIDMATE CHESS · 0.11 · <time datetime="2026-12-21" data-i18n-date>21 Dec 2026</time></p>
-          <h2 id="release-011-title" data-i18n="release011Title">Make every move your own</h2>
-          <p data-i18n="release011Motion"></p>
-          <p data-i18n="release011View"></p>
-          <a class="studio-play" href="https://gridmatechess.com/app/play"><span data-i18n="release011Play">Play now</span> <span aria-hidden="true">↗</span></a>
-        </div>
-        <article class="paper-gift">
-          <div class="paper-shelf" aria-hidden="true" dir="ltr">
-            <img src="/paper-knight.png" width="128" height="128" loading="lazy" alt=""/>
-            <img src="/paper-king.png" width="128" height="128" loading="lazy" alt=""/>
-          </div>
-          <small data-i18n="release011Free">Free with an account</small>
-          <h3 data-i18n="release011Paper">Paper Sketch</h3>
-          <p data-i18n="release011Gifts"></p>
-          <div class="paper-links">
-            <a href="https://gridmatechess.com/app/cosmetics?category=pieceKits&amp;item=paper-sketch"><span data-i18n="release011Paper">Paper Sketch</span> ↗</a>
-            <a href="https://gridmatechess.com/app/cosmetics?category=ambientEffects&amp;item=winter-snow"><span data-i18n="release011Snow">Christmas snow</span> ↗</a>
-          </div>
-        </article>
-      </section>
-
-      <section id="gridmate-010-news" class="studio-release studio-release--010" aria-labelledby="release-010-title">
-        <p class="eyebrow">GRIDMATE CHESS · 0.10 · <time datetime="2026-12-09" data-i18n-date>9 Dec 2026</time></p>
-        <h2 id="release-010-title" data-i18n="release010Title">A little Christmas. A whole new way to play.</h2>
-        <p class="studio-release__lede" data-i18n="release010Body">Version 0.10 officially opens GridMate Games with Solitaire and Checkmate Move. New collections, GridCoins integrated into the games and more ways to enjoy chess.</p>
-        <figure class="studio-release-010-cover">
-          <img src="/gridmate-010-holly-grove.png" width="1672" height="941" loading="lazy" decoding="async" data-i18n-alt="release010PosterAlt" alt="Holly Grove Christmas chessboard with cookie pieces."/>
-        </figure>
-        <div class="studio-release-010-games">
-          <article><h3>GridMate Solitaire</h3><p data-i18n="release010Solitaire"></p>
-            <a href="https://gridmatechess.com/app/minigames/solitaire" target="_blank" rel="noopener noreferrer">GridMate Solitaire ↗</a>
-            <a href="https://www.gamepix.com/play/gridmate-solitaire" target="_blank" rel="noopener noreferrer">GamePix ↗</a>
-          </article>
-          <article><h3>GridMate Checkmate Move</h3><p data-i18n="release010Checkmate"></p>
-            <a href="https://gridmatechess.com/app/minigames/checkmate-move" target="_blank" rel="noopener noreferrer">GridMate Checkmate Move ↗</a>
-            <small data-i18n="release010GamepixPending"></small>
-          </article>
-        </div>
-        <ul class="studio-release__list">
-          <li data-i18n="release010Christmas"></li><li data-i18n="release010Frontline"></li>
-          <li data-i18n="release010Collection"></li><li data-i18n="release010Rankings"></li>
-        </ul>
-        <aside class="studio-release-010-coins"><img src="/gridcoin.webp" alt="" width="44" height="44" loading="lazy"/>
-          <div><h3 data-i18n="release010CoinsTitle">Your GridCoins, more ways to play.</h3><p data-i18n="release010Coins"></p></div>
-        </aside>
-        <p data-i18n="release010Online"></p><p data-i18n="release010Next"></p>
-        <nav class="studio-release__links" aria-label="GridMate 0.10">
-          <a href="https://gridmatechess.com/app/minigames" target="_blank" rel="noopener noreferrer">GridMate Games ↗</a>
-          <a href="https://gridmatechess.com/app/cosmetics?category=pieceKits&amp;item=gingerbread-kingdom" target="_blank" rel="noopener noreferrer">Gingerbread Kingdom ↗</a>
-          <a href="https://gridmatechess.com/app/cosmetics?category=pieceKits&amp;item=frontline-soldiers" target="_blank" rel="noopener noreferrer">Frontline Soldiers ↗</a>
-          <a href="https://gridmatechess.com/app/leaderboard?ranking=checkmate" target="_blank" rel="noopener noreferrer">Elo · Solitaire · Checkmate Move ↗</a>
-        </nav>
-      </section>
-
-      <section id="gridmate-story" class="gridmate-story" aria-labelledby="story-title">
-        <header><p class="gridmate-story__meta"><span data-i18n="storyLabel">Introducing GridMate</span> · <time datetime="2026-10-25" data-i18n-date>25 Oct 2026</time></p>
-          <h2 class="gridmate-story__title" id="story-title" data-i18n="storyTitle">GridMate Chess: a fresh approach to digital chess through customization and community</h2>
-          <p class="gridmate-story__lead" data-i18n="storyLead">Developed by Noke Games and currently in public beta, GridMate Chess offers a lively way to enjoy a classic strategy game. Its focus is social play and the identity players bring to their digital communities.</p>
-        </header>
-        <details><summary data-i18n="storyReadMore">Read the feature</summary><div class="gridmate-story__body">
-          <section><h3 data-i18n="storyGameTitle">Gameplay and identity on the board</h3>
-            <p data-i18n="storyGameplay">GridMate keeps the rules of chess while adding animations and visual feedback to moves, captures and check. Visual quality and reduced-motion options let players adapt this presentation to their preferences and device.</p>
-            <p data-i18n="storyCustomization">Players can equip themed boards, piece sets and effects, mixing individual actions or choosing a complete kit. Rival effects retain their identity during the game. Each viewer can choose how opposing pieces appear and whether to use their own board, the rival’s board or a split view. Cosmetics provide style, not a competitive advantage.</p>
-          </section>
-          <section><h3 data-i18n="storyAccessTitle">Play on the web and in Discord</h3><p data-i18n="storyAccess">GridMate is available in a web browser and as a Discord Activity. Friends can arrange private games by code or link. Public tables offer another way to meet opponents, with host approval in newly created tables.</p></section>
-          <section><h3 data-i18n="storySpectatorTitle">A game can be shared, too</h3><p data-i18n="storySpectators">Once both players are seated, other people can watch if spectators are enabled for that table. Spectators cannot move pieces and can choose both players’ kits or an available shared player view. Communities can discuss the action through their usual Discord conversations without interrupting the game.</p></section>
-          <p class="gridmate-story__closing" data-i18n="storyClosing">Created through independent development, GridMate aims to be an accessible and expressive space for casual and community chess, rather than a replacement for specialist professional analysis tools. The public beta continues to evolve.</p>
-        </div></details>
-      </section>
-
-      <section id="gridmate-080-news" class="studio-release" aria-labelledby="release-080-title">
-        <p class="eyebrow">GRIDMATE CHESS · BETA 0.8.0 · <time datetime="2026-10-29" data-i18n-date>29 Oct 2026</time></p>
-        <h2 id="release-080-title" data-i18n="release080Title">More ways to play. More room for your style.</h2>
-        <p class="studio-release__lede" data-i18n="release080Body">Beta 0.8.0 brings custom boards to play with friends, new looks and clearer learning tools.</p>
-        <figure class="studio-release__poster">
-          <img class="studio-release__art" src="/gridmate-080-poster-en.webp" width="1122" height="1402" loading="lazy" data-i18n-alt="release080Poster" alt="GridMate Chess 0.8.0 promotional artwork in English." />
-          <figcaption data-i18n="release080Poster">GridMate Chess 0.8.0 promotional artwork in English.</figcaption>
-        </figure>
-        <ul class="studio-release__features">
-          <li data-i18n="release080Models">Neo Staunton groups Soft, Original and Carbon, a new dark finish between the two. Astral and Emerald now share the Regalia collection.</li>
-          <li data-i18n="release080Zenith">Meet Zenith 3D: a new pre-rendered 3D piece set with a modern star-topped king option.</li>
-          <li data-i18n="release080Style">Mix your loadout and nickname effects. Add an optional single flag or diagonal double-flag badge.</li>
-          <li data-i18n="release080Privacy">Choose whether to mask your nickname and Elo with optional streamer privacy. Visible avatars and flags can still identify you.</li>
-          <li data-i18n="release080Sandbox">Build boards with 4–16 files and ranks and repeated pieces. Invite a friend by code or link: take turns or move simultaneously, each controlling only their own color while preserving piece movement. No Elo or rewards.</li>
-          <li data-i18n="release080Editor">Place, move or remove pieces in the position editor; save, import and export your setups.</li>
-          <li data-i18n="release080Coach">Enable move advice when you want it in offline bot games. You choose the move; no advice in ranked games.</li>
-          <li data-i18n="release080Challenges">Try mate-in-1/2/3/4 and best-move challenges.</li>
-          <li data-i18n="release080Pets">Alpha pets return: hide them whenever you like and restore them from Personalize.</li>
-          <li data-i18n="release080Gore">Gore Melty refines its pieces and red-liquid effects, with a less repetitive ivory-and-charcoal board. Complete kit: 400 GridCoins.</li>
-          <li data-i18n="release080Handling">Choose graphics quality in Personalize, adjust drag trails, remove arrows individually or clear all, and collapse or restore the top bar. Piece dragging is more responsive.</li>
-          <li data-i18n="release080Survey">Survey completion now shows a thank-you and a reward receipt when credited, without immediately reopening the form.</li>
-        </ul>
-        <div class="studio-release__links">
-          <a href="https://gridmatechess.com/app/play" target="_blank" rel="noopener noreferrer"><span data-i18n="projectLink">Discover GridMate Chess</span> ↗</a>
-          <a href="https://gridmatechess.com/app/updates" target="_blank" rel="noopener noreferrer"><span data-i18n="release080Title">More ways to play. More room for your style.</span> ↗</a>
-          <a href="#gridmate-story" data-i18n="storyLabel">Introducing GridMate</a>
-        </div>
-      </section>
-
-      <section id="gridmate-news" class="studio-release" aria-labelledby="release-071-title">
-        <p class="eyebrow">GRIDMATE CHESS · BETA 0.7.1 · <time datetime="2026-10-25" data-i18n-date>25 Oct 2026</time></p>
-        <h2 id="release-071-title" data-i18n="release071Title">Your table. Your friends. Your style.</h2>
-        <p class="studio-release__lede" data-i18n="release071Body">Beta 0.7.1 makes it easier to find a game and bring your own look to the board.</p>
-        <ul class="studio-release__features">
-          <li data-i18n="release071Play">Public tables, ranked games and friend invites take center stage. A red ranked card signals rivals searching; choose the same time control.</li>
-          <li data-i18n="release071Tables">Invite friends by code or link. In new public tables, the host accepts the next opponent before the game starts.</li>
-          <li data-i18n="release071Style">Mix movement, capture, check, mate, victory, defeat and nickname effects, or equip a complete set with your board and pieces.</li>
-          <li data-i18n="release071Effects">Discover four new signature effects and Summer boards for your collection.</li>
-          <li data-i18n="release071Spectate">Watch enabled public games using both players’ kits or a player’s shared view. Rival effects keep their own identity.</li>
-          <li data-i18n="release071Personalization">Four free app themes, two free starter backgrounds for new and existing accounts, and ten more at 10 GridCoins each. Change them from Personalize, or choose no background.</li>
-          <li data-i18n="release071PublicStyles">Your public profile now shows your effects for each action.</li>
-        </ul>
-        <div class="studio-release__links">
-          <a href="https://gridmatechess.com/app/play" target="_blank" rel="noopener noreferrer"><span data-i18n="projectLink">Discover GridMate Chess</span> ↗</a>
-          <a href="https://gridmatechess.com/app/updates" target="_blank" rel="noopener noreferrer"><span data-i18n="release071Title">Your table. Your friends. Your style.</span> ↗</a>
-        </div>
-      </section>
-
-      <section id="gridmate-061-news" class="studio-release" aria-labelledby="release-title">
-        <p class="eyebrow">GridMate Chess · BETA 0.6.1 · <time datetime="2026-10-20" data-i18n-date>Oct 20, 2026</time></p>
-        <h2 id="release-title" data-i18n="releaseTitle">A new look. The same shared game.</h2>
-        <p class="studio-release__lede" data-i18n="releaseBody">Beta 0.6.1 brings guests into the same public and private tables, refreshes GridMate’s identity and brings the shop’s effect designs onto the board.</p>
-        <img class="studio-release__art" src="/gridmate-061-scene.webp" width="1600" height="900" loading="lazy" data-i18n-alt="releaseImageAlt" alt="GridMate Chess: white and dark pawns surrounded by neon hearts and stars." />
-        <ul class="studio-release__features">
-          <li data-i18n="releaseGuests">Join as a guest on the web or in Discord, create or join public and private tables, and invite friends by link—even if they have a registered account.</li>
-          <li data-i18n="releaseLimits">Guest sessions are temporary: no ranked play, purchases, rewards or saved progress. Create an account to keep your identity and collection.</li>
-          <li data-i18n="releaseEffects">Trails, captures, check and game-result effects follow the designs shown in the shop, with readable desktop/mobile sizing and respect for performance and reduced-motion settings.</li>
-          <li data-i18n="releaseBrand">Meet GridMate’s new logo, artwork and navigation icons.</li>
-        </ul>
-        <h3 data-i18n="releaseTrailers">Trailers &amp; collections</h3>
-        <p data-i18n="releaseVideos">Three new promotional videos are on the official NokeGames YouTube channel.</p>
-        <div class="studio-video-grid">
-          <a class="studio-video" href="https://www.youtube.com/watch?v=9WONbmMD38k" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/9WONbmMD38k/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" /><strong dir="auto">GridMate Chess</strong><span data-i18n="releaseWatch">Watch on YouTube</span></a>
-          <a class="studio-video" href="https://www.youtube.com/watch?v=PYT5FWlty4s" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/PYT5FWlty4s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" /><strong dir="auto">Crown &amp; Bone</strong><span data-i18n="releaseWatch">Watch on YouTube</span></a>
-          <a class="studio-video" href="https://www.youtube.com/watch?v=cH1cTAK207c" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/cH1cTAK207c/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" /><strong dir="auto">Pumpkin Coven</strong><span data-i18n="releaseWatch">Watch on YouTube</span></a>
-        </div>
-        <div class="studio-release__links">
-          <a href="https://gridmatechess.com/app/updates" target="_blank" rel="noopener noreferrer"><span data-i18n="releaseTitle">A new look. The same shared game.</span> ↗</a>
-          <a href="https://www.youtube.com/@nokegamesCL" target="_blank" rel="noopener noreferrer"><span data-i18n="releaseChannel">Official NokeGames channel</span> ↗</a>
-        </div>
-      </section>
-
-      <section class="principles" aria-labelledby="principles-title">
-        <div class="section-heading section-heading--compact">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="principlesEyebrow">CÓMO CREAMOS</span></p>
-            <h2 id="principles-title" data-i18n="principlesTitle">Primero la experiencia.</h2>
+          <div class="kicker"><svg class="icon i-factory" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V4h4l1 9 7-5v5l7-5v13zM8 17h1m4 0h1m4 0h1"/></svg> Noke Games</div>
+          <h2 id="studio-title" data-i18n="factory">Fábrica de juegos</h2>
+          <p data-i18n="focus">Somos un estudio independiente de Chile. Hoy dedicamos todo nuestro trabajo a GridMate Chess y sus minijuegos.</p>
+          <div class="links">
+            <a href="https://gridmatechess.com/app/updates" data-gridmate><span data-i18n="updates">Novedades</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="/archivo.html" data-archive><span data-i18n="archive">Archivo de noticias</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
-        <div class="principle-grid">
-          <article>
-            <span>01</span>
-            <h3 data-i18n="gameplayTitle">Jugabilidad primero</h3>
-            <p data-i18n="gameplayCopy">Cada decisión parte de cómo se siente jugar, no de una lista interminable de funciones.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3 data-i18n="globalTitle">Global desde el inicio</h3>
-            <p data-i18n="globalCopy">Accesibilidad, múltiples idiomas y dispositivos forman parte de la base.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3 data-i18n="clarityTitle">Sin ruido</h3>
-            <p data-i18n="clarityCopy">Diseño honesto, sistemas claros y ninguna ventaja injusta por pagar.</p>
-          </article>
+        <div class="projects">
+          <a href="https://gridmatechess.com/" data-gridmate>
+            <img src="/gridmate-061-icon.png" width="60" height="60" loading="lazy" alt="">
+            <div><span data-i18n="mainProject">Proyecto principal</span><h3 dir="ltr">GridMate Chess</h3><p lang="en" dir="ltr">Your Board. Your Pieces. Your Game.</p></div>
+            <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <a href="https://fwd-operators.vercel.app/">
+            <b>FWD</b>
+            <div><span><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg><span data-i18n="paused">En pausa</span></span><h3 dir="ltr">FWD OPERATORS</h3></div>
+            <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
         </div>
-      </section>
-
-      <section id="contacto" class="contact-section" aria-labelledby="contact-title">
-        <div class="contact-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="contactEyebrow">HABLEMOS</span></p>
-          <h2 id="contact-title" data-i18n="contactTitle">¿Tienes una idea o quieres conversar?</h2>
-          <p data-i18n="contactIntro">Cuéntanos sobre tu propuesta, colaboración o consulta. Leeremos tu mensaje y te responderemos directamente.</p>
+      </div>
+    </section>
+    <section class="wrap contact two-cols" id="contacto" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title" data-i18n="contactHeading">Contacto</h2>
+        <p data-i18n="contactIntro">Cuéntanos sobre tu propuesta, colaboración o consulta. Leeremos tu mensaje y te responderemos directamente.</p>
+        <div class="mail">
+          <a href="mailto:nsantanajulio@gmail.com" dir="ltr"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>nsantanajulio@gmail.com</a>
+          <button type="button" id="copy" data-i18n-aria="copyEmail" aria-label="Copiar correo"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4V3H4a1 1 0 0 0-1 1v12h1"/></svg></button>
         </div>
-
-        <!-- Para cambiar el destinatario más adelante, reemplaza solo el correo de este action. -->
-        <form
-          class="contact-form"
-          action="https://formsubmit.co/nsantanajulio@gmail.com"
-          method="POST"
-          aria-label="Formulario de contacto"
-          data-i18n-aria="contactFormAria"
-        >
-          <input type="hidden" name="_subject" value="Nuevo mensaje desde Noke Games" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="true" />
-          <input type="hidden" name="_next" value="https://nokegames.vercel.app/?contacto=enviado#contacto" />
-          <input class="form-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
+        <small id="copy-status" role="status"></small>
+        <a class="inline-link" href="https://gridmatechess.com/app/feedback" data-gridmate><span data-i18n="feedback">Soporte de GridMate Chess</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <form action="https://formsubmit.co/nsantanajulio@gmail.com" method="POST" aria-label="Formulario de contacto" data-i18n-aria="contactFormAria">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde Noke Games">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" hidden name="_honey" tabindex="-1" autocomplete="off">
           <div class="form-field">
             <label for="contact-name" data-i18n="contactNameLabel">Nombre</label>
             <input id="contact-name" name="name" type="text" maxlength="80" autocomplete="name" required />
@@ -418,36 +215,40 @@
 
           <div class="form-field form-field--wide">
             <label for="contact-message" data-i18n="contactMessageLabel">Mensaje</label>
-            <textarea id="contact-message" name="message" rows="6" minlength="10" maxlength="2000" required></textarea>
+            <textarea id="contact-message" name="message" rows="4" minlength="10" maxlength="2000" required></textarea>
           </div>
 
           <div class="contact-form-footer">
             <p data-i18n="contactPrivacy">Usaremos tus datos únicamente para responder este mensaje.</p>
-            <button type="submit" data-i18n="contactSubmit">Enviar mensaje</button>
+            <button type="submit" class="button primary"><span data-i18n="contactSubmit">Enviar mensaje</span><svg class="icon i-send" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 2 10l8 4 4 8ZM10 14 22 2"/></svg></button>
           </div>
-          <p id="contact-success" class="contact-success" tabindex="-1" hidden data-i18n="contactSuccess">Gracias. Tu mensaje fue enviado correctamente.</p>
-        </form>
-      </section>
-    </main>
-
-    <footer>
-      <a class="brand brand--footer" href="#inicio" aria-label="Noke Games, inicio" data-i18n-aria="brandHomeAria">
-        <span class="brand-mark" aria-hidden="true"><span>N</span></span>
-        <span>NOKE <strong>GAMES</strong></span>
-      </a>
-      <span data-i18n="copyright">© 2026 NokeGamesCL. Todos los derechos reservados.</span>
-      <section class="donation-links" aria-labelledby="donation-title">
-        <div class="donation-links__copy"><strong id="donation-title" data-i18n="donationTitle">Support development</strong>
-          <p data-i18n="donationNote">Voluntary donations fund game development only, with no gameplay or visual perks, cosmetics, GridCoins or rewards.</p>
-          <p class="donation-links__privacy" data-i18n="donationPrivacy">Donations are not linked to GridMate accounts; payment providers may request or show donor details.</p>
+          <div id="send-status" role="status"></div>
+      </form>
+    </section>
+    <section class="wrap donation" id="apoyar" aria-labelledby="donation-title">
+      <h2 id="donation-title"><svg class="icon i-heart" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 21-8.3-8.1a6 6 0 0 1 8.3-8.5 6 6 0 0 1 8.3 8.5Z" fill="var(--orange)"/></svg><span data-i18n="donationTitle">Apoya el desarrollo</span></h2>
+      <p data-i18n="donationNote">Los aportes voluntarios financian solo el desarrollo del juego, sin ventajas de juego o visuales, cosméticos, GridCoins ni recompensas.</p>
+      <div class="donation-links__actions">
+          <a href="https://streamelements.com/nokecl/tip" target="_blank" rel="noopener noreferrer" aria-label="Donate via StreamElements (opens a new tab)" data-i18n-aria="donationStreamElements">StreamElements <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://ceneka.net/nokecl" target="_blank" rel="noopener noreferrer" aria-label="Donate via Ceneka (opens a new tab)" data-i18n-aria="donationCeneka">Ceneka <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://x.la/@nokecl" target="_blank" rel="noopener noreferrer" aria-label="Donate via Xsolla (opens a new tab)" data-i18n-aria="donationXsolla">Xsolla <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
-        <div class="donation-links__actions">
-          <a href="https://streamelements.com/nokecl/tip" target="_blank" rel="noopener noreferrer" aria-label="Donate via StreamElements (opens a new tab)" data-i18n-aria="donationStreamElements">StreamElements <span aria-hidden="true">↗</span></a>
-          <a href="https://ceneka.net/nokecl" target="_blank" rel="noopener noreferrer" aria-label="Donate via Ceneka (opens a new tab)" data-i18n-aria="donationCeneka">Ceneka <span aria-hidden="true">↗</span></a>
-          <a href="https://x.la/@nokecl" target="_blank" rel="noopener noreferrer" aria-label="Donate via Xsolla (opens a new tab)" data-i18n-aria="donationXsolla">Xsolla <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </footer>
-    <script type="module" src="/translations.mjs"></script>
-  </body>
+      <small data-i18n="donationPrivacy">No vinculamos donaciones a cuentas de GridMate; el proveedor de pago puede solicitar o mostrar datos del donante.</small>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="#inicio" aria-label="Noke Games, inicio" data-i18n-aria="brandHomeAria" class="brand" dir="ltr">
+          <span class="mark"><img src="/art/noke.png" width="1024" height="1024" alt=""></span>
+          <span>NOKE<small>GAMES</small></span>
+        </a>
+      <small data-i18n="copyright">© 2026 NokeGamesCL. Todos los derechos reservados.</small>
+      <div class="links">
+        <a href="https://www.youtube.com/@nokegamesCL">YouTube<svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://discord.com/discovery/applications/1559316020311625828">Discord<svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="#apoyar" data-i18n="support">Apoyar</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

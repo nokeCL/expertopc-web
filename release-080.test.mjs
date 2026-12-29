@@ -7,9 +7,10 @@ import {release011Copy} from './gridmate-release-011.mjs';
 import { playerRelease071 } from './gridmate-beta-071.mjs';
 import { release061Copy } from './gridmate-beta-061.mjs';
 import { donationCopy, DONATION_LINKS, getDonationCopy } from './donation-copy.mjs';
+import { studioCopy } from './studio-copy.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url));
-const html = read('./index.html').toString('utf8');
+const html = read('./archivo.html').toString('utf8');
 const article = /<section id="gridmate-080-news"[\s\S]*?<\/section>/.exec(html)?.[0];
 const approved = ['en', 'es', 'pt', 'fr', 'de', 'it', 'hr', 'pl', 'cs', 'nl', 'tr', 'ru', 'uk', 'ar', 'hi', 'zh', 'ja', 'ko'];
 const fields = ['models', 'zenith', 'style', 'privacy', 'sandbox', 'editor', 'coach', 'challenges', 'pets', 'gore', 'handling', 'survey'];
@@ -30,20 +31,23 @@ test('the separate 0.8.0 module mirrors every field in all 18 languages without 
       assert.equal(translations[code][prefixed(key)], value);
       if (code !== 'en') assert.notEqual(value, release080Copy.en[key], `${code}.${key}: no English fallback`);
     }
-    assert.equal(translations[code].chessUpdateTitle, release011Copy[code].title);
-    assert.equal(translations[code].chessUpdateCopy, release011Copy[code].body);
-    assert.match(translations[code].chessStage, /0\.11/);
+    assert.equal(translations[code].release011Title, release011Copy[code].title);
+    assert.equal(translations[code].release011Body, release011Copy[code].body);
+    assert.equal(translations[code].archive, studioCopy[code].archive);
     for (const [key, value] of Object.entries(playerRelease071[code])) assert.equal(translations[code]['release071' + key[0].toUpperCase() + key.slice(1)], value);
     assert.equal(translations[code].releaseTitle, release061Copy[code].title);
     assert.equal(translations[code].releaseImageAlt, release061Copy[code].imageAlt);
   }
 });
 
-test('header, project milestone and new article use 0.8.0 dated October 29, with older articles preserved', () => {
+test('archive links lead to dated 0.11 and 0.8.0 articles, with older articles preserved', () => {
   assert.match(html, /href="#gridmate-011-news">GridMate · 0\.11<\/a>/);
-  const project = /<article class="project-card">[\s\S]*?<\/article>/.exec(html)[0];
-  assert.match(project, /Public Beta 0\.11/);
-  assert.match(project, /datetime="2026-12-21"/);
+  const latest = /<section id="gridmate-011-news"[\s\S]*?<\/section>/.exec(html)[0];
+  assert.match(latest, /GRIDMATE CHESS · 0\.11/);
+  assert.match(latest, /datetime="2026-12-21"/);
+  assert.match(latest, /data-i18n="release011Title"/);
+  assert.match(html, /<h1 class="history-heading" data-i18n="archive"/);
+  assert.doesNotMatch(html, /class="project-progress|id="contact-success"/);
   assert.match(article, /BETA 0\.8\.0/);
   assert.match(article, /datetime="2026-10-29"/);
   assert.ok(html.indexOf('id="gridmate-080-news"') < html.indexOf('id="gridmate-news"'));
@@ -131,6 +135,33 @@ function documentFixture() {
   return { documentElement: {}, querySelectorAll, querySelector: selector => querySelectorAll(selector)[0] ?? null };
 }
 
+test('the archive works without local storage and never accepts a contact status from the URL', async () => {
+  const previousDocument = globalThis.document, previousWindow = globalThis.window;
+  const document = documentFixture();
+  const query = document.querySelector;
+  const contact = { hidden: true, focus: () => assert.fail('URL must not confirm a message') };
+  document.querySelector = selector => selector === '#contact-success' ? contact : query(selector);
+  let switchLanguage;
+  document.querySelector('#language-select').addEventListener = (_, listener) => { switchLanguage = listener; };
+  globalThis.document = document;
+  globalThis.window = {
+    location: { search: '?contacto=enviado&lang=es-CL' },
+    navigator: { language: 'fr' },
+    get localStorage() { throw new Error('Storage disabled'); },
+  };
+  try {
+    await import('./translations.mjs?blocked-storage');
+    assert.equal(document.documentElement.lang, 'es');
+    assert.equal(contact.hidden, true);
+    switchLanguage({ target: { value: 'ar' } });
+    assert.equal(document.documentElement.lang, 'ar');
+    assert.equal(document.documentElement.dir, 'rtl');
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;
+    if (previousWindow === undefined) delete globalThis.window; else globalThis.window = previousWindow;
+  }
+});
+
 test('real language switching renders news, historical articles, English-art disclosure, donation labels and dates in all 18 locales', () => {
   const previousDocument = globalThis.document, previousWindow = globalThis.window;
   const document = documentFixture(), stored = new Map();
@@ -141,6 +172,13 @@ test('real language switching renders news, historical articles, English-art dis
       applyLanguage(code, { persist: false });
       assert.equal(document.documentElement.lang, code);
       assert.equal(document.documentElement.dir, code === 'ar' ? 'rtl' : 'ltr');
+      assert.equal(document.title, studioCopy[code].archive + ' | GridMate Chess · Noke Games');
+      const description = document.querySelector('meta[name="description"]').content;
+      assert.equal(description, translations[code].metaDescription);
+      assert.match(description, /GridMate Chess/);
+      assert.equal(document.querySelector('h1[data-i18n]').textContent, studioCopy[code].archive);
+      assert.equal(document.querySelector('p[data-i18n="metaDescription"]').textContent, description);
+      assert.ok(document.querySelectorAll('[data-home]').some(link => link.getAttribute('href') === '/?lang=' + code + '#contacto'));
       for (const element of document.querySelectorAll('[data-i18n]')) assert.equal(element.textContent, translations[code][element.dataset.i18n], `${code}.${element.dataset.i18n}`);
       for (const element of document.querySelectorAll('[data-i18n-alt]')) assert.equal(element.getAttribute('alt'), translations[code][element.dataset.i18nAlt]);
       for (const element of document.querySelectorAll('[data-i18n-aria]')) assert.equal(element.getAttribute('aria-label'), translations[code][element.dataset.i18nAria]);

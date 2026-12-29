@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { labels } from './labels.mjs';
+import { studioCopy } from './studio-copy.mjs';
+import { donationCopy, DONATION_LINKS } from './donation-copy.mjs';
+
+const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const codes = [...html.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
+test('all homepage labels, game content and form states exist in all 18 locales', () => {
+  assert.equal(new Set(codes).size, 18);
+  const keys = [...html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)].map(m => m[1]);
+  for (const code of codes) {
+    const donation = Object.fromEntries(Object.entries(donationCopy[code]).map(([key,val]) =>
+      ['donation'+key[0].toUpperCase()+key.slice(1),val]));
+    const text = {...labels[code], ...studioCopy[code], ...donation};
+    for (const key of [...keys, 'sending','sendError','formPending','messageAccepted','copied','copiedError'])
+      assert.ok(text[key]?.trim(),code+'.'+key);
+  }
+});
+
+test('the main project, the six direct game links, shop, support and archived project are distinct', () => {
+  const root = 'https://gridmatechess.com/app/';
+  assert.match(html, /<h1 [^>]*>GridMate <span>Chess<\/span>/);
+  assert.match(html, /data-i18n="paused">En pausa<\/span>[\s\S]{0,50}FWD OPERATORS/);
+  for(const dest of ['play','minigames','gridcoins','feedback','updates'])
+    assert.ok([...html.matchAll(/<a [^>]*data-gridmate[^>]*>/g)].some(([link]) => link.includes('href="'+root+dest+'"')),dest);
+  assert.deepEqual([...html.matchAll(/href="https:\/\/gridmatechess\.com\/app\/minigames\/([^"]+)"/g)].map(m=>m[1]),
+    ['checkers','pets-play-chess','solitaire','checkmate-move','frontline-soldiers','kings-march']);
+  assert.equal(html.match(/class="cover-art"/g).length, 6);
+  for(const [,src] of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g))
+    assert.ok(existsSync(new URL('.'+src,import.meta.url)),src);
+  assert.doesNotMatch(html,/prototipos vivos|Beta 0\.|gridmate-011-news|<iframe/i);
+  const support = html.slice(html.indexOf('id="apoyar"'));
+  for(const link of DONATION_LINKS) assert.ok(support.includes(link.url));
+  assert.ok(!support.includes('href="'+root+'gridcoins'));
+});
+
+test('public direct contact and the form go to the same mailbox', () => {
+  const email = html.match(/href="mailto:([^"]+)"/)[1];
+  assert.ok(html.includes('action="https://formsubmit.co/'+email+'"'));
+  assert.doesNotMatch(html,/contacto=enviado/);
+});

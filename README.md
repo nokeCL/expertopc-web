@@ -1,31 +1,21 @@
 # Noke Games
 
-Sitio público y genérico del estudio independiente Noke Games.
+La portada pública de Noke Games está en https://nokegames.vercel.app/. El sitio es estático y funciona sin un paso de compilación.
 
-GridMate Chess 0.11: el anuncio vigente está en `#gridmate-011-news`. Presenta las animaciones de movimiento y captura, las vistas cenital e inclinada, y el canje de Pista Dibujada y Nieve de Navidad. El texto en 18 idiomas está en `gridmate-release-011.mjs`. Los enlaces llevan a la partida o a las fichas de los dos regalos en `gridmatechess.com`. Se conservan el historial de noticias y el formulario de contacto.
+## Inicio
 
-## Etapas públicas de los proyectos
+- `index.html`, `studio.css` y `studio.mjs` contienen el inicio, las seis fichas con enlaces a GridMate, la tienda, el estudio, el contacto y los aportes.
+- `studio-copy.mjs`, `labels.mjs` y `donation-copy.mjs` contienen los textos en 18 idiomas. Se mantiene el idioma en las rutas de la aplicación y se puede probar con `/?lang=es` o `/?lang=ar`.
+- La marca de Noke procede del archivo del estudio. Se reutilizan sin modificar los PNG de Neon Coast, la montaña de GridCoins, las portadas y los emblemas de GridMate. La tipografía Montserrat incluye su licencia en `art/Montserrat-OFL.txt`.
+- La ruta `/app/gridcoins` abre la tienda de GridMate. Los botones de StreamElements, Ceneka y Xsolla son aportes voluntarios independientes. No otorgan GridCoins ni beneficios.
+- El archivo en `/archivo.html` conserva las publicaciones históricas y su aviso sobre promociones anteriores. Las direcciones antiguas con fragmentos de noticia se redirigen al artículo.
 
-La sección de proyectos muestra una ruta común de cinco etapas para comunicar
-avances grandes sin prometer fechas ni porcentajes:
+## Contacto
 
-1. Preproducción
-2. Base jugable
-3. Base online
-4. Pruebas cerradas
-5. Preparación de lanzamiento
+El correo visible, el botón para copiar y el destino del formulario emplean la dirección de soporte oficial. Si cambia, actualizar también el destino en GridMate y confirmar el nuevo buzón en FormSubmit. La ruta de soporte de GridMate es `/app/feedback`.
 
-Cada actualización debe cambiar, en conjunto, la etapa actual, el resumen de lo
-que se está construyendo, el próximo hito y la fecha. Las barras y las fechas
-están en `index.html`; los textos de los 18 idiomas están agrupados en
-`progressTranslations`, dentro de `translations.mjs`.
+El formulario hace un único POST por envío a FormSubmit. Un fallo, una solicitud de activación o una respuesta sin confirmar conservan los datos del formulario. El sitio no guarda el contenido en almacenamiento local. La respuesta del proveedor no acredita lectura ni entrega en bandeja.
 
-## Formulario de contacto
+## Pruebas
 
-El formulario usa FormSubmit y actualmente entrega los mensajes a
-`nsantanajulio@gmail.com`. Para cambiar el destinatario basta con reemplazar ese
-correo en el atributo `action` del formulario en `index.html`. FormSubmit pedirá
-confirmar una vez el nuevo correo antes de comenzar a reenviar mensajes.
-
-Los textos de la explicación sobre juegos hechos con intención y del formulario
-están agrupados en `purposeContactTranslations`, dentro de `translations.mjs`.
+Ejecutar `node --test *.test.mjs` y servir el directorio por HTTP, por ejemplo con `python -m http.server 5186 --bind 127.0.0.1`. Para probar el formulario sin enviar correo real, interceptar las peticiones al proveedor y simular éxito, activación pendiente y error.
