@@ -135,7 +135,9 @@ form.addEventListener('submit', async event => {
   updateDraft();
   renderStatus(status, 'sending');
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  // Delivery can precede the provider's response. Keep one request in flight.
+  const slowNotice = setTimeout(() => renderStatus(status, 'waiting'), 12000);
+  const timeout = setTimeout(() => controller.abort(), 90000);
   const editable = [...form.querySelectorAll('input:not([hidden]),textarea')];
   for (const field of editable) field.readOnly = true;
   try {
@@ -156,6 +158,7 @@ form.addEventListener('submit', async event => {
     renderStatus(status, 'sendError');
     draft.hidden = false;
   } finally {
+    clearTimeout(slowNotice);
     clearTimeout(timeout);
     submit.disabled = false;
     for (const field of editable) field.readOnly = false;

@@ -14,7 +14,7 @@ test('all homepage labels, game content and form states exist in all 18 locales'
     const donation = Object.fromEntries(Object.entries(donationCopy[code]).map(([key,val]) =>
       ['donation'+key[0].toUpperCase()+key.slice(1),val]));
     const text = {...labels[code], ...studioCopy[code], ...donation};
-    for (const key of [...keys, 'sending','sendError','formPending','messageAccepted','copied','copiedError'])
+    for (const key of [...keys, 'sending','waiting','sendError','formPending','messageAccepted','copied','copiedError'])
       assert.ok(text[key]?.trim(),code+'.'+key);
   }
 });
