@@ -11,6 +11,9 @@ const form = $('form');
 const submit = form.querySelector('button[type=submit]');
 const status = $('#send-status');
 const copyStatus = $('#copy-status');
+const email = $('.mail a');
+const draft = $('#draft');
+const mailbox = email.href;
 let strings;
 
 function renderStatus(element, key = '') {
@@ -91,7 +94,6 @@ document.addEventListener('focusin', event => {
 });
 
 $('#copy').addEventListener('click', async () => {
-  const email = $('.mail a');
   try {
     await navigator.clipboard.writeText(email.textContent.trim());
     renderStatus(copyStatus, 'copied');
@@ -105,7 +107,17 @@ $('#copy').addEventListener('click', async () => {
   }
 });
 
+// Only the visitor's chosen mail application receives this draft.
+function updateDraft() {
+  const {name, email:sender, message} = Object.fromEntries(new FormData(form));
+  const body = [message.trim(), name.trim(), sender.trim()].filter(Boolean).join('\r\n\r\n');
+  draft.href = email.href = body
+    ? mailbox + '?subject=Noke%20Games&body=' + encodeURIComponent(body)
+    : mailbox;
+}
+
 form.addEventListener('input', () => {
+  updateDraft();
   if (!submit.disabled) renderStatus(status);
 });
 
@@ -119,6 +131,8 @@ form.addEventListener('submit', async event => {
     return;
   }
   submit.disabled = true;
+  draft.hidden = true;
+  updateDraft();
   renderStatus(status, 'sending');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
@@ -136,9 +150,11 @@ form.addEventListener('submit', async event => {
       throw new Error('Missing delivery confirmation');
     }
     form.reset();
+    updateDraft();
     renderStatus(status, 'messageAccepted');
   } catch {
     renderStatus(status, 'sendError');
+    draft.hidden = false;
   } finally {
     clearTimeout(timeout);
     submit.disabled = false;
