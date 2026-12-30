@@ -72,22 +72,31 @@ nav a[aria-current]::after {position:absolute; content:""; bottom:3px; left:35%;
 option {background:var(--surface); color:#fff}
 .burger {display:none}
 
-/* Keep the live game display on the left side of the photographed tray in every locale. */
-.hero {isolation:isolate; position:relative; overflow:hidden; background:#160e09; view-timeline-name:--counter}
+/* The empty counter and the tray are separate so the game remains interactive. */
+.hero {isolation:isolate; position:relative; overflow:hidden; background:#0f0a08; view-timeline-name:--counter}
 .kitchen,.hero::before {position:absolute; inset:0; z-index:-2; pointer-events:none}
-.kitchen {transform-origin:50% 83%}
+.kitchen {transform-origin:10% 53%}
 .kitchen img {width:100%; height:100%; object-fit:cover; object-position:50% 59%}
 .hero::before {
   content:""; z-index:-1;
   background:radial-gradient(ellipse 37% 71% at 35% 43%,#090705ed 2%,#0e0905a3 52%,transparent 94%),
              linear-gradient(180deg,#120b0761 0%,#13090424 67%,#10080355 100%);
 }
-@media(min-width:1101px){
+@media(min-width:741px) and (max-width:2199px){
+  /* Pin the wall light (13.8% across the photograph) and keep the plug in view. */
+  .kitchen img {
+    position:absolute; bottom:0; left:clamp(9.35%,50% - 810px,13.8%); transform:translateX(-13.8%);
+    width:auto; min-width:105%; max-width:none; height:min(100%,40.33vw);
+    mask-image:linear-gradient(transparent,#000 12%);
+  }
+  .hero::before {mask-image:linear-gradient(90deg,transparent 11%,#000 23%)}
+}
+@media(min-width:2200px){
   .hero::before {mask-image:linear-gradient(90deg,#0003 11%,#000 21%,#000)}
 }
 .hero-content {
   display:grid; grid-template-columns:39% 60%; align-items:center; gap:1%; direction:ltr;
-  width:min(1330px,82%); margin-left:max(15.5%,50% - 665px); min-height:max(550px,25.4vw);
+  width:min(1330px,80.5%); margin-left:max(17%,50% - 665px); min-height:clamp(345px,40vw,550px);
   padding-block:clamp(70px,5.4vw,95px) clamp(34px,3.2vw,54px);
 }
 .pitch {position:relative; z-index:2; min-width:0; padding-bottom:26px}
@@ -108,7 +117,7 @@ h1>span,.descriptions p {grid-area:1 / 1; align-self:center}
 h1>span:not(:only-child):not(.active),.descriptions p:not(:only-child):not(.active) {visibility:hidden}
 h1>span.long {font-size:.81em; line-height:1.04}
 h1>span>span,h1>span:only-child:not(:has(span)) {display:block; width:max-content; color:var(--gold); background:linear-gradient(115deg,#ffdf57 3%,#ffb322 46%,#ff6514 96%); background-clip:text; -webkit-text-fill-color:transparent}
-.showcase {position:relative; width:100%; min-width:0; align-self:end; padding:0 27.2% 6.4% 6.3%; isolation:isolate; touch-action:pan-y pinch-zoom}
+.showcase {position:relative; width:100%; min-width:0; align-self:end; padding:0 30.5% 6.4% 4.8%; isolation:isolate; touch-action:pan-y pinch-zoom}
 .tray {position:absolute; inset:auto 0 0; z-index:-1; filter:drop-shadow(0 10px 7px #080402ad); pointer-events:none}
 .tray img {width:100%; height:auto}
 .device {
@@ -164,7 +173,11 @@ h1>span>span,h1>span:only-child:not(:has(span)) {display:block; width:max-conten
   .selector:hover:after {background:#fff}
 }
 @media (max-width:740px) {
-  .showcase {order:1; width:min(109%,588px); margin-block:18px; align-self:center; padding-inline:5% 26.8%}
+  .showcase {
+    order:1; width:min(109%,588px); margin-block:18px; align-self:center;
+    /* Match the 30.5% space on the right even after the tray reaches its width limit. */
+    padding-inline:min(4.8%,26px) min(33.25%,179px);
+  }
   .game-preview {border-radius:9px}
   h1>span>span {display:inline}
   h1>span.long {font-size:.89em; line-height:1.1}
@@ -297,8 +310,14 @@ footer .mark {width:37px; height:37px}
   .descriptions,.lede {max-width:520px}
 }
 @media(min-width:1101px) and (max-width:2199px) {
-  .kitchen img {position:absolute; left:clamp(7.3%,50% - 825px,13.8%); transform:translateX(-13.8%); width:auto; min-width:108%; max-width:none}
   [dir="rtl"] h1 {font-size:min(6.35vw,103px)}
+}
+@media(min-width:2200px) {
+  .hero-content {min-height:25.4vw}
+}
+@media(min-width:1101px) and (max-width:1320px) {
+  .hero-content {padding-block:3.8vw 3.2vw}
+  .pitch {padding-bottom:8px}
 }
 @media(min-width:741px) and (max-width:1310px) {
   .actions {gap:9px}
@@ -311,11 +330,12 @@ footer .mark {width:37px; height:37px}
   nav,.tools {gap:16px}
   .game-grid {gap:16px}
   .two-cols {gap:5%}
-  .hero-content {grid-template-columns:41% 58%; margin-inline:auto; min-height:470px; padding-block:50px 38px; width:94%}
-  .kitchen img {object-position:83% 50%}
+  .hero-content {grid-template-columns:42% 57%; padding-block:26px; width:80.5%}
   .hero::before {background:linear-gradient(90deg,#0d0805ef,#0e0906ac 37%,#140c0638 75%)}
-  h1 {font-size:7.7vw}
-  .pitch {padding-bottom:8px}
+  h1,[dir="rtl"] h1 {font-size:6.7vw; margin:15px 0}
+  .pitch {padding-bottom:0}
+  .lede {font-size:15px}
+  .actions {margin-top:19px}
 }
 @media(max-width:960px){
   footer .social {flex-direction:column; text-align:center}
@@ -326,8 +346,8 @@ footer .mark {width:37px; height:37px}
   nav a {padding:12px; width:100%}
   nav a[aria-current]::after {display:none}
   .game-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-content {min-height:420px; padding-block:40px}
-  .actions .button {padding:11px 10px; font-size:14px; min-height:46px; gap:6px}
+  .actions {gap:7px}
+  .actions .button {padding:11px 7px; font-size:13px; min-height:46px; gap:5px}
   .links {gap:13px}
   .two-cols {grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
   .contact-form-footer {flex-wrap:wrap}
@@ -344,12 +364,12 @@ footer .mark {width:37px; height:37px}
   .mini {font-size:0; padding:10px; min-height:40px; gap:0}
   .mini .icon {width:18px; height:18px}
   .burger {width:32px}
-  .kitchen {height:clamp(195px,36vw,265px); transform-origin:50% 0}
-  .kitchen img {object-position:10% 50%}
+  .kitchen {height:clamp(156px,34vw,229px); transform-origin:12% 30%; mask-image:linear-gradient(#000 69%,transparent 79%)}
+  .kitchen img {object-position:12% 50%}
   .hero {background:linear-gradient(#1a0e07 47%,#140d09 87%)}
-  .hero::after {content:""; position:absolute; inset:auto 0 12%; height:55%; z-index:-2; background:linear-gradient(#1a0e07 1%,#150b0666 62%,#200d0433 80%,#140d09),url("/art/kitchen-small.webp") 92% bottom/cover}
-  .hero::before {background:linear-gradient(transparent 4%,#150b0577 11%,#1a0e07 27%,transparent 43%)}
-  .hero-content {display:flex; flex-direction:column; padding-block:clamp(88px,19vw,130px) 30px; gap:0}
+  .hero::after {content:""; position:absolute; inset:auto 0 12%; height:55%; z-index:-2; background:linear-gradient(#1a0e07 11%,#150b0666 62%,#200d0433 80%,#140d09),url("/art/kitchen-small.webp") 92% bottom/cover}
+  .hero::before {background:linear-gradient(transparent 2%,#1a0e0766 9%,#1a0e07 23%,transparent 40%); mask-image:linear-gradient(to right,transparent 16%,#000 31%)}
+  .hero-content {display:flex; flex-direction:column; margin-inline:auto; padding-block:clamp(94px,20vw,132px) 30px; gap:0}
   .pitch {display:contents}
   .special {font-size:10px; padding:6px 11px}
   h1,[dir="rtl"] h1 {margin:16px 0 9px; font-size:clamp(34px,8.95vw,57px); text-align:center; line-height:1.1}
