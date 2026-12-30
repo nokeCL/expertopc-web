@@ -2,6 +2,8 @@ import { studioCopy } from './studio-copy.mjs';
 import { labels } from './labels.mjs';
 import { donationCopy } from './donation-copy.mjs';
 import { setupFeatured } from './featured.mjs';
+import { menuCopy } from './menu-copy.mjs';
+import { setupShowcase } from './menu.mjs';
 
 const storageKey = 'nokegames.language';
 const $ = selector => document.querySelector(selector);
@@ -16,6 +18,7 @@ const email = $('.mail a');
 const draft = $('#draft');
 const mailbox = email.href;
 const localizeFeatured = setupFeatured($('.hero'), document.querySelectorAll('.game-grid .game'));
+const localizeShelf = setupShowcase($('#gridcoins'));
 let strings;
 
 function renderStatus(element, key = '') {
@@ -27,7 +30,7 @@ function translate(lang) {
   const donations = Object.entries(donationCopy[lang]).map(([key, text]) =>
     ['donation' + key[0].toUpperCase() + key.slice(1), text]
   );
-  strings = { ...labels[lang], ...studioCopy[lang], ...Object.fromEntries(donations) };
+  strings = { ...labels[lang], ...studioCopy[lang], ...menuCopy[lang], ...Object.fromEntries(donations) };
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = 'Noke Games | GridMate Chess · ' + strings.games;
@@ -41,6 +44,7 @@ function translate(lang) {
     link.href = target.href;
   }
   localizeFeatured(strings);
+  localizeShelf(strings);
   for (const node of [status, copyStatus]) renderStatus(node, node.dataset.status);
 }
 

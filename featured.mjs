@@ -68,11 +68,11 @@ export function setupFeatured(hero, cards) {
   }];
 
   for (const card of cards) {
-    const copy = card.querySelector('p');
-    const id = copy.dataset.i18n;
+    const id = card.dataset.game;
     const title = document.createElement('span');
     title.dir = 'auto';
-    const lead = copy.cloneNode(true);
+    const lead = document.createElement('p');
+    lead.dataset.i18n = id;
     lead.className = 'lede';
     const scene = document.createElement('div');
     scene.className = 'scene ' + id;
@@ -217,6 +217,7 @@ export function setupFeatured(hero, cards) {
     slides[0].link.searchParams.set('lang', document.documentElement.lang);
     for (const slide of slides) {
       if (slide.card) {
+        slide.card.title = copy[slide.id];
         slide.name = slide.card.querySelector('h3').textContent;
         setTitle(slide.title, slide.name, slide.id);
       }

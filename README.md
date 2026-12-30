@@ -4,9 +4,10 @@ La portada pública de Noke Games está en https://nokegames.vercel.app/. El sit
 
 ## Inicio
 
-- `index.html`, `studio.css` y `studio.mjs` contienen el inicio, las seis fichas con enlaces a GridMate, la tienda, el estudio, el contacto y los aportes.
-- `studio-copy.mjs`, `labels.mjs` y `donation-copy.mjs` contienen los textos en 18 idiomas. Se mantiene el idioma en las rutas de la aplicación y se puede probar con `/?lang=es` o `/?lang=ar`.
-- La marca de Noke procede del archivo del estudio. Se reutilizan la montaña de GridCoins, las portadas, los fondos y los emblemas de GridMate. La tipografía Montserrat incluye su licencia en `art/Montserrat-OFL.txt`.
+- `index.html`, `studio.css` y `studio.mjs` contienen la portada del estudio. Las seis fichas crema de `#minijuegos` y la vitrina de `#gridcoins` usan `menu.css`. Cada ficha enlaza al juego y su atributo `data-game` identifica la captura y la descripción completa en el carrusel.
+- `menu.mjs` controla las seis colecciones de la vitrina con las flechas, el teclado y el gesto de deslizar. La pieza central y «Ver set» abren la colección seleccionada en GridMate. La ficha inicial Crown & Bone también funciona sin JavaScript.
+- `studio-copy.mjs`, `menu-copy.mjs`, `labels.mjs` y `donation-copy.mjs` contienen los textos en 18 idiomas. Se mantiene el idioma en las rutas de la aplicación y se puede probar con `/?lang=es` o `/?lang=ar`.
+- La marca de Noke procede del archivo del estudio. Las fichas y la vitrina usan escenas y piezas de GridMate en `art/` y `art/menu/`. La tipografía Montserrat incluye su licencia en `art/Montserrat-OFL.txt`.
 - El pie `#redes` agrupa los cuatro perfiles oficiales de GridMate Chess. Los destinos e iconos proceden de `src/lib/local-coach/social-links.js` y `src/components/marketing/SocialLogo.jsx` de GridMate. El canal de Noke Games y la aplicación de Discord se enlazan aparte.
 - La ruta `/app/gridcoins` abre la tienda de GridMate. Los botones de StreamElements, Ceneka y Xsolla son aportes voluntarios independientes. No otorgan GridCoins ni beneficios.
 - El archivo en `/archivo.html` conserva las publicaciones históricas y su aviso sobre promociones anteriores. Las direcciones antiguas con fragmentos de noticia se redirigen al artículo.

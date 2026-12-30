@@ -189,43 +189,10 @@ h1>span>span,h1>span:only-child:not(:has(span)) {display:block; width:max-conten
   height:24px; background:linear-gradient(180deg,#0009,transparent 40%,#0006),repeating-conic-gradient(#e85310 0 25%,#231710 0 50%) 50% 50% / 22px 22px;
   border-block:1px solid #ffb5687a; box-shadow:0 3px 10px #000b; position:relative; z-index:1;
 }
-.menu-wall {
-  padding-bottom:clamp(32px,4vw,64px); background-color:#12100f; isolation:isolate; position:relative; overflow:hidden; view-timeline-name:--menu;
-  background-image:linear-gradient(90deg,#090807b8,#0d0c0c33 18%,#0d0c0c33 82%,#090807b8),
-    radial-gradient(ellipse 34% 48% at 24% -10%,#ffac481f,transparent),radial-gradient(ellipse 34% 48% at 78% -10%,#ffac481f,transparent),
-    linear-gradient(#060606 1px,#fff2 2px,transparent 3px),linear-gradient(90deg,#060606 1px,#fff1 2px,transparent 3px),
-    linear-gradient(#201d1b,#161515 14%,#191818 96%,#100f0f);
-  background-size:auto,auto,auto,80px 80px,80px 80px,80px 80px;
-}
-.menu-wall::before {
-  content:""; position:absolute; inset:0 0 36%; pointer-events:none; z-index:-1;
-  background:radial-gradient(ellipse at left,#ff812014,transparent 44%),radial-gradient(ellipse at right,#ff812014,transparent 44%);
-}
-.catalog .kicker {gap:9px; margin-block:0 7px; color:#ffb34f}
-.catalog .kicker::before {content:""; width:26px; height:2px; background:var(--orange)}
-.catalog {padding-block:48px 56px}
-.section-heading {display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom:27px}
-.section-heading h2,.donation h2 {display:flex; align-items:center; gap:14px; min-width:0}
-.i-game {color:#ff932b; width:1.04em; height:1.04em; --gold:#ff790f22}
-.game-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
-.game {display:flex; flex-direction:column; border-radius:16px; border:1px solid #ffe0b638; overflow:hidden; background:linear-gradient(135deg,#272320,#191716); box-shadow:0 8px 18px #0006,0 3px #090808}
-.game:hover {border-color:#ffbd4f99; transform:translateY(-4px)}
-.cover {position:relative; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid #ffffff14}
-.cover-art {width:100%; height:100%; object-fit:cover}
-.cover-logo {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:58%; border-radius:8px}
-.checkers .cover {background:radial-gradient(ellipse at 55% 100%,#76268a,transparent 74%),linear-gradient(128deg,#482078,#190f3c)}
-.checkers .cover-art {object-fit:contain}
-.card-content {padding:19px 21px 21px; display:flex; flex:1; flex-direction:column; align-items:flex-start}
-.card-content p {font-size:15px; margin:7px 0 15px; line-height:1.45}
-.card-action {color:var(--gold); font-weight:700; font-size:15px; margin-top:auto; gap:6px; padding:7px 14px; background:#ff921210; border:1px solid #ff93224d; border-radius:9px}
-.game:hover .card-action,.game:focus-visible .card-action {background:var(--gold); color:#25160b}
-.coin-shop,.projects {border-radius:20px; border:1px solid #ffffff21}
-.coin-shop {display:flex; align-items:center; justify-content:space-between; padding:32px 5%; gap:24px; background:radial-gradient(ellipse 35% 99% at 80% 75%,#ff920030,transparent),linear-gradient(106deg,#2c1e13,#1e1915); border-color:#ffbd4961; overflow:hidden; box-shadow:0 8px 26px #0007,inset 0 0 0 5px #140c07,inset 0 0 0 6px #ff973446}
-.coin-shop img {max-width:35%; width:340px; height:auto; margin-block:-18px}
-.coin-shop p,.contact p,.studio p,.donation p {margin-top:13px; max-width:51ch}
-.coin-shop .button {margin-top:19px}
-.coin-shop small,.donation small {display:block; margin-top:14px; font-size:13px}
-.coin-shop h2 {color:var(--gold)}
+.donation h2 {display:flex; align-items:center; gap:14px; min-width:0}
+.projects {border-radius:20px; border:1px solid #ffffff21}
+.contact p,.studio p,.donation p {margin-top:13px; max-width:51ch}
+.donation small {display:block; margin-top:14px; font-size:13px}
 .two-cols {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.13fr); gap:8%; align-items:center}
 .studio,.contact,.donation {padding-block:55px}
 .kicker {margin-bottom:12px}
@@ -328,7 +295,6 @@ footer .mark {width:37px; height:37px}
   .actions {gap:10px}
   .button {padding-inline:16px}
   nav,.tools {gap:16px}
-  .game-grid {gap:16px}
   .two-cols {gap:5%}
   .hero-content {grid-template-columns:42% 57%; padding-block:26px; width:80.5%}
   .hero::before {background:linear-gradient(90deg,#0d0805ef,#0e0906ac 37%,#140c0638 75%)}
@@ -345,7 +311,6 @@ footer .mark {width:37px; height:37px}
   nav.open {display:flex}
   nav a {padding:12px; width:100%}
   nav a[aria-current]::after {display:none}
-  .game-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .actions {gap:7px}
   .actions .button {padding:11px 7px; font-size:13px; min-height:46px; gap:5px}
   .links {gap:13px}
@@ -377,19 +342,8 @@ footer .mark {width:37px; height:37px}
   .actions {order:2; margin-top:10px; justify-content:center}
   .showcase {padding-bottom:6.5%}
   .device {width:100%; padding:2.5%}
-  .checks {height:18px; background-size:auto,16px 16px}
-  .menu-wall {background-size:auto,auto,auto,54px 54px,54px 54px,54px 54px}
   .diner {height:168%; object-position:18% 0}
-  .catalog {padding-block:32px 36px}
-  .section-heading {margin-bottom:20px}
-  .section-heading h2 {font-size:clamp(23px,5.9vw,31px); gap:8px}
   .inline-link {font-size:14px}
-  .game-grid {gap:16px}
-  .card-content {padding:15px 16px 17px}
-  .coin-shop {position:relative; padding:25px}
-  .coin-shop img {position:absolute; top:22px; inset-inline-end:17px; width:25%; max-width:104px}
-  .coin-shop h2 {margin-bottom:20px; font-size:clamp(24px,6vw,30px)}
-  .coin-shop p {max-width:95%; font-size:15px}
   .two-cols {grid-template-columns:minmax(0,1fr); gap:28px}
   .studio,.contact,.donation {padding-block:36px}
   .projects {padding:0 18px}
@@ -403,11 +357,6 @@ footer .mark {width:37px; height:37px}
   footer .wrap {justify-content:center; padding-block:28px; text-align:center}
 }
 @media(max-width:550px){
-  .game-grid {grid-template-columns:minmax(0,1fr)}
-  .card-content {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px}
-  .card-content p {margin:6px 0 0; grid-column:1; font-size:14px}
-  .card-action {grid-column:2; grid-row:1/3; margin:0; font-size:14px; gap:4px; padding:8px 9px}
-  .section-heading {flex-wrap:wrap; gap:8px}
   form {grid-template-columns:minmax(0,1fr)}
   .mail {font-size:15px}
   .actions .button {font-size:14px; padding:12px; min-height:46px}
@@ -421,8 +370,6 @@ footer .mark {width:37px; height:37px}
   .tools {gap:6px}
   .actions {gap:7px}
   .actions .button {padding:11px 9px; font-size:13px}
-  .card-content {display:flex;align-items:flex-start}
-  .card-action {margin-top:10px}
   .mail {font-size:14px; gap:0}
   h3 {font-size:17px}
   .projects {padding-inline:12px}
