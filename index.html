@@ -61,25 +61,39 @@
     </div>
   </header>
   <main>
-    <section class="hero" aria-labelledby="game-title">
+    <section class="hero" aria-label="Juegos destacados" data-i18n-aria="carouselLabel">
       <div class="wrap hero-content">
         <div class="pitch">
           <p class="special"><svg class="icon i-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 7 1-5 5 1.2 7-6.3-3.4-6.3 3.4 1.2-7-5-5 7-1Z" fill="currentColor" stroke-width="1.5"/></svg><span data-i18n="houseSpecial">Especial de la casa</span></p>
-          <h1 id="game-title" dir="ltr">GridMate <span>Chess</span></h1>
-          <p class="lede" data-i18n="heroLead">Juega al ajedrez con amigos, desafía a la computadora y personaliza tu tablero. En la web y en Discord.</p>
+          <div class="titles"><h1 id="game-title" dir="ltr">GridMate <span>Chess</span></h1></div>
+          <div class="descriptions"><p class="lede" data-i18n="heroLead">Juega al ajedrez con amigos, desafía a la computadora y personaliza tu tablero. En la web y en Discord.</p></div>
           <div class="actions">
             <a href="https://gridmatechess.com/app/play" data-gridmate class="button primary"><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a1.2 1.2 0 0 1 1.85-1L21 11a1.1 1.1 0 0 1 0 2L6.85 21A1.2 1.2 0 0 1 5 20Z" fill="currentColor" stroke="none"/></svg><span data-i18n="playNow">Jugar ahora</span></a>
             <a href="#minijuegos" class="button"><svg class="icon i-grid" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg><span data-i18n="exploreGames">Ver minijuegos</span></a>
           </div>
         </div>
-        <div class="showcase" aria-hidden="true" dir="ltr">
-          <div class="orbit"></div>
-          <img class="piece king" src="/art/bk.png" alt="" fetchpriority="high">
-          <img class="piece black" src="/art/bp.png" alt="">
-          <img class="piece horse" src="/art/wn.png" alt="" fetchpriority="high">
-          <img class="piece white" src="/art/wp.png" alt="">
-          <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
-          <span class="rays"></span>
+        <div class="showcase">
+          <a class="game-preview" href="https://gridmatechess.com/app/play" data-gridmate aria-label="Jugar ahora · GridMate Chess" dir="ltr" draggable="false">
+            <div class="scene chess active" aria-hidden="true">
+              <img class="backdrop" src="/art/dual-orbit.webp" alt="" fetchpriority="high">
+              <img class="game-logo" src="/art/gridmate-wordmark.webp" alt="" fetchpriority="high">
+              <img class="gameplay" src="/art/lotus-game.webp" alt="" fetchpriority="high">
+            </div>
+          </a>
+          <div class="slider-controls" hidden>
+            <button type="button" class="round autoplay" aria-label="Pausar carrusel">
+              <svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+              <svg class="icon resume" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3 21 12 5 21Z"/></svg>
+            </button>
+            <div class="selectors"></div>
+            <button type="button" class="round previous" data-i18n-aria="previousGame" aria-label="Juego anterior">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="round next" data-i18n-aria="nextGame" aria-label="Juego siguiente">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+            <span class="sr-only" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>

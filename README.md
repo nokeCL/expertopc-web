@@ -6,9 +6,25 @@ La portada pública de Noke Games está en https://nokegames.vercel.app/. El sit
 
 - `index.html`, `studio.css` y `studio.mjs` contienen el inicio, las seis fichas con enlaces a GridMate, la tienda, el estudio, el contacto y los aportes.
 - `studio-copy.mjs`, `labels.mjs` y `donation-copy.mjs` contienen los textos en 18 idiomas. Se mantiene el idioma en las rutas de la aplicación y se puede probar con `/?lang=es` o `/?lang=ar`.
-- La marca de Noke procede del archivo del estudio. Se reutilizan sin modificar los PNG de Neon Coast, la montaña de GridCoins, las portadas y los emblemas de GridMate. La tipografía Montserrat incluye su licencia en `art/Montserrat-OFL.txt`.
+- La marca de Noke procede del archivo del estudio. Se reutilizan la montaña de GridCoins, las portadas, los fondos y los emblemas de GridMate. La tipografía Montserrat incluye su licencia en `art/Montserrat-OFL.txt`.
 - La ruta `/app/gridcoins` abre la tienda de GridMate. Los botones de StreamElements, Ceneka y Xsolla son aportes voluntarios independientes. No otorgan GridCoins ni beneficios.
 - El archivo en `/archivo.html` conserva las publicaciones históricas y su aviso sobre promociones anteriores. Las direcciones antiguas con fragmentos de noticia se redirigen al artículo.
+
+## Carrusel de juegos
+
+`featured.mjs` toma los destinos y las fichas del catálogo. La imagen y «Jugar ahora» comparten destino e idioma. GridMate Chess abre el carrusel durante ocho segundos y los seis minijuegos se turnan cada seis segundos. Admite selección, deslizamiento, teclado y pausa. La rotación se detiene fuera de pantalla y con el puntero o el foco en un enlace de juego. Con movimiento reducido, comienza en pausa.
+
+Los WebP de las partidas provienen de los materiales del estudio en `chess/outputs`. Los originales se conservan en sus carpetas.
+
+| Juego | Archivo original |
+| --- | --- |
+| GridMate Chess | `GridMate-Chess-013-Intl/studio/shots/328.png` |
+| Damas | `GridMate-Chess-013-Intl/studio/games/0-15.png` |
+| Pets Play Chess?! | `GridMate-Chess-013-Intl/studio/games/3-43.png` |
+| Solitaire | `GridMate-Chess-013-Intl/studio/games/1-11.png` |
+| Checkmate Move | `GridMate-Chess-013-Intl/studio/games/2-40.png` |
+| Frontline Soldiers | `frontline-training/release/chrome-desktop-match.png` |
+| La marcha del rey | `kings-march-preview/GamePix-Gameplay-10.png` |
 
 ## Contacto
 

@@ -14,7 +14,7 @@ test('all homepage labels, game content and form states exist in all 18 locales'
     const donation = Object.fromEntries(Object.entries(donationCopy[code]).map(([key,val]) =>
       ['donation'+key[0].toUpperCase()+key.slice(1),val]));
     const text = {...labels[code], ...studioCopy[code], ...donation};
-    for (const key of [...keys, 'sending','waiting','sendError','formPending','messageAccepted','copied','copiedError'])
+    for (const key of [...keys, 'sending','waiting','sendError','formPending','messageAccepted','copied','copiedError','pauseSlides','resumeSlides'])
       assert.ok(text[key]?.trim(),code+'.'+key);
   }
 });
@@ -40,4 +40,15 @@ test('public direct contact and the form go to the same mailbox', () => {
   const email = html.match(/href="mailto:([^"]+)"/)[1];
   assert.ok(html.includes('action="https://formsubmit.co/'+email+'"'));
   assert.doesNotMatch(html,/contacto=enviado/);
+});
+
+test('featured art is local and the first image links to the playable GridMate app without JavaScript', () => {
+  assert.match(html, /class="game-preview" href="https:\/\/gridmatechess.com\/app\/play"/);
+  assert.doesNotMatch(html, /class="piece (horse|king|black|white)"/);
+  const games = [...html.matchAll(/<div class="card-content">\s*<h3 id="([a-z]+)-name"/g)].map(m=>m[1]);
+  assert.equal(games.length, 6);
+  for (const key of ['lotus', ...games]) {
+    const data = readFileSync(new URL('./art/' + key + '-game.webp', import.meta.url));
+    assert.equal(data.toString('ascii',8,12),'WEBP');
+  }
 });

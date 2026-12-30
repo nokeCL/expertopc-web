@@ -1,6 +1,7 @@
 import { studioCopy } from './studio-copy.mjs';
 import { labels } from './labels.mjs';
 import { donationCopy } from './donation-copy.mjs';
+import { setupFeatured } from './featured.mjs';
 
 const storageKey = 'nokegames.language';
 const $ = selector => document.querySelector(selector);
@@ -14,6 +15,7 @@ const copyStatus = $('#copy-status');
 const email = $('.mail a');
 const draft = $('#draft');
 const mailbox = email.href;
+const localizeFeatured = setupFeatured($('.hero'), document.querySelectorAll('.game-grid .game'));
 let strings;
 
 function renderStatus(element, key = '') {
@@ -38,6 +40,7 @@ function translate(lang) {
     target.searchParams.set('lang', lang);
     link.href = target.href;
   }
+  localizeFeatured(strings);
   for (const node of [status, copyStatus]) renderStatus(node, node.dataset.status);
 }
 

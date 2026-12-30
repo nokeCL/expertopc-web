@@ -1,6 +1,11 @@
 // The game names and descriptions follow the GridMate Chess catalog.
 export const studioCopy = {
   es: {
+    carouselLabel: "Juegos destacados",
+    nextGame: "Juego siguiente",
+    previousGame: "Juego anterior",
+    pauseSlides: "Pausar carrusel",
+    resumeSlides: "Reanudar carrusel",
     waiting: "Seguimos esperando la confirmación. No hace falta reenviar el mensaje.",
     buyCoins: "Comprar GridCoins",
     coinsLead: "Personaliza tus piezas y tableros o usa pistas en los minijuegos.",
@@ -46,6 +51,11 @@ export const studioCopy = {
     march: "Guía al rey por 20 etapas, libera a tus aliados y recupera la fortaleza."
   },
   en: {
+    carouselLabel: "Featured games",
+    nextGame: "Next game",
+    previousGame: "Previous game",
+    pauseSlides: "Pause carousel",
+    resumeSlides: "Resume carousel",
     waiting: "We’re still waiting for confirmation. There’s no need to send your message again.",
     buyCoins: "Buy GridCoins",
     coinsLead: "Customize your pieces and boards or use hints in minigames.",
@@ -91,6 +101,11 @@ export const studioCopy = {
     march: "Guide the king through 20 stages. Free your allies and reclaim the fortress."
   },
   pt: {
+    carouselLabel: "Jogos em destaque",
+    nextGame: "Próximo jogo",
+    previousGame: "Jogo anterior",
+    pauseSlides: "Pausar carrossel",
+    resumeSlides: "Retomar carrossel",
     waiting: "Ainda estamos aguardando a confirmação. Não é preciso reenviar a mensagem.",
     buyCoins: "Comprar GridCoins",
     coinsLead: "Personalize suas peças e tabuleiros ou use dicas nos minijogos.",
@@ -136,6 +151,11 @@ export const studioCopy = {
     march: "Guie o rei por 20 fases, liberte seus aliados e retome a fortaleza."
   },
   fr: {
+    carouselLabel: "Jeux à la une",
+    nextGame: "Jeu suivant",
+    previousGame: "Jeu précédent",
+    pauseSlides: "Mettre le carrousel en pause",
+    resumeSlides: "Relancer le carrousel",
     waiting: "Nous attendons encore la confirmation. Inutile de renvoyer votre message.",
     buyCoins: "Acheter des GridCoins",
     coinsLead: "Personnalisez vos pièces et vos échiquiers ou utilisez des indices dans les mini-jeux.",
@@ -181,6 +201,11 @@ export const studioCopy = {
     march: "Guidez le roi à travers 20 étapes, libérez vos alliés et reprenez la forteresse."
   },
   de: {
+    carouselLabel: "Spiele im Fokus",
+    nextGame: "Nächstes Spiel",
+    previousGame: "Vorheriges Spiel",
+    pauseSlides: "Karussell anhalten",
+    resumeSlides: "Karussell fortsetzen",
     waiting: "Wir warten noch auf die Bestätigung. Du musst die Nachricht nicht erneut senden.",
     buyCoins: "GridCoins kaufen",
     coinsLead: "Gestalte deine Figuren und Bretter oder nutze Tipps in den Minispielen.",
@@ -226,6 +251,11 @@ export const studioCopy = {
     march: "Führe den König durch 20 Etappen, befreie deine Verbündeten und erobere die Festung zurück."
   },
   it: {
+    carouselLabel: "Giochi in evidenza",
+    nextGame: "Gioco successivo",
+    previousGame: "Gioco precedente",
+    pauseSlides: "Metti in pausa il carosello",
+    resumeSlides: "Riprendi il carosello",
     waiting: "Stiamo ancora aspettando la conferma. Non serve inviare di nuovo il messaggio.",
     buyCoins: "Acquista GridCoins",
     coinsLead: "Personalizza i pezzi e le scacchiere o usa i suggerimenti nei minigiochi.",
@@ -271,6 +301,11 @@ export const studioCopy = {
     march: "Guida il re attraverso 20 tappe, libera gli alleati e riconquista la fortezza."
   },
   hr: {
+    carouselLabel: "Istaknute igre",
+    nextGame: "Sljedeća igra",
+    previousGame: "Prethodna igra",
+    pauseSlides: "Pauziraj izmjenu igara",
+    resumeSlides: "Nastavi izmjenu igara",
     waiting: "Još čekamo potvrdu. Ne moraš ponovno slati poruku.",
     buyCoins: "Kupi GridCoins",
     coinsLead: "Prilagodi figure i ploče ili koristi savjete u miniigrama.",
@@ -316,6 +351,11 @@ export const studioCopy = {
     march: "Provedi kralja kroz 20 razina, oslobodi saveznike i vrati utvrdu."
   },
   pl: {
+    carouselLabel: "Polecane gry",
+    nextGame: "Następna gra",
+    previousGame: "Poprzednia gra",
+    pauseSlides: "Wstrzymaj karuzelę",
+    resumeSlides: "Wznów karuzelę",
     waiting: "Nadal czekamy na potwierdzenie. Nie musisz ponownie wysyłać wiadomości.",
     buyCoins: "Kup GridCoins",
     coinsLead: "Dostosuj figury i szachownice lub korzystaj z podpowiedzi w minigrach.",
@@ -361,6 +401,11 @@ export const studioCopy = {
     march: "Przeprowadź króla przez 20 etapów, uwolnij sojuszników i odzyskaj twierdzę."
   },
   cs: {
+    carouselLabel: "Doporučené hry",
+    nextGame: "Další hra",
+    previousGame: "Předchozí hra",
+    pauseSlides: "Pozastavit střídání her",
+    resumeSlides: "Obnovit střídání her",
     waiting: "Stále čekáme na potvrzení. Zprávu nemusíte posílat znovu.",
     buyCoins: "Koupit GridCoins",
     coinsLead: "Uprav si figurky a šachovnice nebo využij nápovědu v minihrách.",
@@ -406,6 +451,11 @@ export const studioCopy = {
     march: "Proveď krále 20 etapami, osvoboď spojence a získej zpět pevnost."
   },
   nl: {
+    carouselLabel: "Uitgelichte spellen",
+    nextGame: "Volgend spel",
+    previousGame: "Vorig spel",
+    pauseSlides: "Carrousel pauzeren",
+    resumeSlides: "Carrousel hervatten",
     waiting: "We wachten nog op de bevestiging. Je hoeft je bericht niet opnieuw te sturen.",
     buyCoins: "GridCoins kopen",
     coinsLead: "Pas je stukken en borden aan of gebruik hints in minigames.",
@@ -451,6 +501,11 @@ export const studioCopy = {
     march: "Leid de koning door 20 etappes, bevrijd je bondgenoten en herover het fort."
   },
   tr: {
+    carouselLabel: "Öne çıkan oyunlar",
+    nextGame: "Sonraki oyun",
+    previousGame: "Önceki oyun",
+    pauseSlides: "Slayt gösterisini duraklat",
+    resumeSlides: "Slayt gösterisini sürdür",
     waiting: "Hâlâ onay bekliyoruz. Mesajı tekrar göndermenize gerek yok.",
     buyCoins: "GridCoins satın al",
     coinsLead: "Taşlarını ve tahtalarını özelleştir veya mini oyunlarda ipucu kullan.",
@@ -496,6 +551,11 @@ export const studioCopy = {
     march: "Şahı 20 bölümden geçir, müttefiklerini kurtar ve kaleyi geri al."
   },
   ru: {
+    carouselLabel: "Избранные игры",
+    nextGame: "Следующая игра",
+    previousGame: "Предыдущая игра",
+    pauseSlides: "Приостановить карусель",
+    resumeSlides: "Возобновить показ",
     waiting: "Всё ещё ждём подтверждения. Не нужно отправлять сообщение повторно.",
     buyCoins: "Купить GridCoins",
     coinsLead: "Настраивайте фигуры и доски или пользуйтесь подсказками в мини-играх.",
@@ -541,6 +601,11 @@ export const studioCopy = {
     march: "Проведи короля через 20 этапов, освободи союзников и верни крепость."
   },
   uk: {
+    carouselLabel: "Рекомендовані ігри",
+    nextGame: "Наступна гра",
+    previousGame: "Попередня гра",
+    pauseSlides: "Призупинити карусель",
+    resumeSlides: "Відновити показ",
     waiting: "Ще чекаємо на підтвердження. Повторно надсилати повідомлення не потрібно.",
     buyCoins: "Купити GridCoins",
     coinsLead: "Налаштовуй фігури й дошки або користуйся підказками в мінііграх.",
@@ -586,6 +651,11 @@ export const studioCopy = {
     march: "Проведи короля через 20 етапів, звільни союзників і поверни фортецю."
   },
   ar: {
+    carouselLabel: "ألعاب مميزة",
+    nextGame: "اللعبة التالية",
+    previousGame: "اللعبة السابقة",
+    pauseSlides: "إيقاف العرض مؤقتًا",
+    resumeSlides: "استئناف العرض",
     waiting: "ما زلنا ننتظر التأكيد. لا حاجة إلى إعادة إرسال الرسالة.",
     buyCoins: "شراء GridCoins",
     coinsLead: "خصّص قطع الشطرنج والرقعات أو استخدم التلميحات في الألعاب المصغّرة.",
@@ -631,6 +701,11 @@ export const studioCopy = {
     march: "قد الملك عبر ٢٠ مرحلة وحرّر حلفاءك واستعد القلعة."
   },
   hi: {
+    carouselLabel: "चुनिंदा खेल",
+    nextGame: "अगला खेल",
+    previousGame: "पिछला खेल",
+    pauseSlides: "स्लाइड शो रोकें",
+    resumeSlides: "स्लाइड शो फिर शुरू करें",
     waiting: "हम अभी भी पुष्टि का इंतज़ार कर रहे हैं। संदेश दोबारा भेजने की ज़रूरत नहीं है।",
     buyCoins: "GridCoins खरीदें",
     coinsLead: "अपने मोहरों और बोर्ड को मनचाहा रूप दें या मिनीगेम में संकेत लें।",
@@ -676,6 +751,11 @@ export const studioCopy = {
     march: "राजा को 20 पड़ावों से पार ले जाएँ, साथियों को आज़ाद कराएँ और किला वापस जीतें।"
   },
   zh: {
+    carouselLabel: "精选游戏",
+    nextGame: "下一个游戏",
+    previousGame: "上一个游戏",
+    pauseSlides: "暂停轮播",
+    resumeSlides: "继续轮播",
     waiting: "仍在等待确认，无需重复发送消息。",
     buyCoins: "购买 GridCoins",
     coinsLead: "自定义棋子和棋盘，或在小游戏中使用提示。",
@@ -721,6 +801,11 @@ export const studioCopy = {
     march: "带领国王闯过20关，解救盟友，夺回要塞。"
   },
   ja: {
+    carouselLabel: "注目のゲーム",
+    nextGame: "次のゲーム",
+    previousGame: "前のゲーム",
+    pauseSlides: "スライドショーを一時停止",
+    resumeSlides: "スライドショーを再開",
     waiting: "確認を待っています。メッセージを再送する必要はありません。",
     buyCoins: "GridCoins を購入",
     coinsLead: "駒や盤面をカスタマイズしたり、ミニゲームでヒントを使ったりできます。",
@@ -766,6 +851,11 @@ export const studioCopy = {
     march: "王を導いて全20ステージを進み、仲間を救い出して砦を取り戻そう。"
   },
   ko: {
+    carouselLabel: "추천 게임",
+    nextGame: "다음 게임",
+    previousGame: "이전 게임",
+    pauseSlides: "슬라이드 일시 정지",
+    resumeSlides: "슬라이드 재생",
     waiting: "아직 확인을 기다리고 있어요. 메시지를 다시 보내실 필요는 없어요.",
     buyCoins: "GridCoins 구매",
     coinsLead: "체스 기물과 체스판을 꾸미거나 미니게임에서 힌트를 사용하세요.",
