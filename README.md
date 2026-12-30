@@ -7,12 +7,15 @@ La portada pública de Noke Games está en https://nokegames.vercel.app/. El sit
 - `index.html`, `studio.css` y `studio.mjs` contienen el inicio, las seis fichas con enlaces a GridMate, la tienda, el estudio, el contacto y los aportes.
 - `studio-copy.mjs`, `labels.mjs` y `donation-copy.mjs` contienen los textos en 18 idiomas. Se mantiene el idioma en las rutas de la aplicación y se puede probar con `/?lang=es` o `/?lang=ar`.
 - La marca de Noke procede del archivo del estudio. Se reutilizan la montaña de GridCoins, las portadas, los fondos y los emblemas de GridMate. La tipografía Montserrat incluye su licencia en `art/Montserrat-OFL.txt`.
+- El pie `#redes` agrupa los cuatro perfiles oficiales de GridMate Chess. Los destinos e iconos proceden de `src/lib/local-coach/social-links.js` y `src/components/marketing/SocialLogo.jsx` de GridMate. El canal de Noke Games y la aplicación de Discord se enlazan aparte.
 - La ruta `/app/gridcoins` abre la tienda de GridMate. Los botones de StreamElements, Ceneka y Xsolla son aportes voluntarios independientes. No otorgan GridCoins ni beneficios.
 - El archivo en `/archivo.html` conserva las publicaciones históricas y su aviso sobre promociones anteriores. Las direcciones antiguas con fragmentos de noticia se redirigen al artículo.
 
 ## Carrusel de juegos
 
 `featured.mjs` toma los destinos y las fichas del catálogo. La imagen y «Jugar ahora» comparten destino e idioma. GridMate Chess abre el carrusel durante ocho segundos y los seis minijuegos se turnan cada seis segundos. Admite selección, deslizamiento, teclado y pausa. La rotación se detiene fuera de pantalla y con el puntero o el foco en un enlace de juego. Con movimiento reducido, comienza en pausa.
+
+Las vistas de `art/previews` son capturas completas del carrusel anterior (`8238619`) sin borde ni controles. Cada una tiene una versión de 320 × 180 para la miniatura y otra de 1248 × 702. El carrusel espera a que una versión se pueda mostrar antes de cambiar el enlace y la escena. Si fallan ambas, usa la captura original de la partida.
 
 Los WebP de las partidas provienen de los materiales del estudio en `chess/outputs`. Los originales se conservan en sus carpetas.
 
@@ -35,3 +38,5 @@ El formulario hace un único POST por envío a FormSubmit. Un fallo, una solicit
 ## Pruebas
 
 Ejecutar `node --test *.test.mjs` y servir el directorio por HTTP, por ejemplo con `python -m http.server 5186 --bind 127.0.0.1`. Para probar el formulario sin enviar correo real, interceptar las peticiones al proveedor y simular éxito, activación pendiente y error.
+
+Para probar la carga del carrusel, limitar la velocidad de red, seleccionar la última miniatura y cambiar de juego antes de que termine la descarga. Comprobar que se mantengan sincronizados el título, la imagen y ambos enlaces. Al bloquear `/art/previews/*` deben seguir viéndose las capturas de las siete partidas.

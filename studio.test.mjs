@@ -51,4 +51,25 @@ test('featured art is local and the first image links to the playable GridMate a
     const data = readFileSync(new URL('./art/' + key + '-game.webp', import.meta.url));
     assert.equal(data.toString('ascii',8,12),'WEBP');
   }
+  for (const key of ['chess', ...games]) {
+    for (const suffix of ['-sm', '']) {
+      const file = './art/previews/' + key + suffix + '.webp';
+      const image = readFileSync(new URL(file, import.meta.url));
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP', file);
+      assert.equal(image.readUInt32LE(4) + 8, image.length, file + ' is truncated');
+    }
+  }
+});
+
+test('the footer attributes the four public game profiles separately from the studio channel', () => {
+  const section = html.split('id="redes"')[1].split('</section>')[0];
+  assert.deepEqual([...section.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
+    'https://www.youtube.com/@GridMateChess/',
+    'https://www.instagram.com/gridmatechess/',
+    'https://www.tiktok.com/@gridmate.chess/',
+    'https://www.facebook.com/profile.php?id=61597968087205',
+  ]);
+  for (const code of codes) assert.match(studioCopy[code].gridmateSocial, /GridMate Chess/);
+  assert.equal(section.match(/aria-label="[^"]+ · GridMate Chess"/g).length, 4);
+  assert.ok(html.includes('href="https://www.youtube.com/@nokegamesCL"'));
 });

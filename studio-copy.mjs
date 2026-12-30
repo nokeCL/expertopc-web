@@ -1,6 +1,7 @@
 // The game names and descriptions follow the GridMate Chess catalog.
 export const studioCopy = {
   es: {
+    gridmateSocial: "Redes de GridMate Chess",
     carouselLabel: "Juegos destacados",
     nextGame: "Juego siguiente",
     previousGame: "Juego anterior",
@@ -51,6 +52,7 @@ export const studioCopy = {
     march: "Guía al rey por 20 etapas, libera a tus aliados y recupera la fortaleza."
   },
   en: {
+    gridmateSocial: "GridMate Chess on social media",
     carouselLabel: "Featured games",
     nextGame: "Next game",
     previousGame: "Previous game",
@@ -101,6 +103,7 @@ export const studioCopy = {
     march: "Guide the king through 20 stages. Free your allies and reclaim the fortress."
   },
   pt: {
+    gridmateSocial: "Redes sociais do GridMate Chess",
     carouselLabel: "Jogos em destaque",
     nextGame: "Próximo jogo",
     previousGame: "Jogo anterior",
@@ -151,6 +154,7 @@ export const studioCopy = {
     march: "Guie o rei por 20 fases, liberte seus aliados e retome a fortaleza."
   },
   fr: {
+    gridmateSocial: "GridMate Chess sur les réseaux sociaux",
     carouselLabel: "Jeux à la une",
     nextGame: "Jeu suivant",
     previousGame: "Jeu précédent",
@@ -201,6 +205,7 @@ export const studioCopy = {
     march: "Guidez le roi à travers 20 étapes, libérez vos alliés et reprenez la forteresse."
   },
   de: {
+    gridmateSocial: "GridMate Chess auf Social Media",
     carouselLabel: "Spiele im Fokus",
     nextGame: "Nächstes Spiel",
     previousGame: "Vorheriges Spiel",
@@ -251,6 +256,7 @@ export const studioCopy = {
     march: "Führe den König durch 20 Etappen, befreie deine Verbündeten und erobere die Festung zurück."
   },
   it: {
+    gridmateSocial: "GridMate Chess sui social",
     carouselLabel: "Giochi in evidenza",
     nextGame: "Gioco successivo",
     previousGame: "Gioco precedente",
@@ -301,6 +307,7 @@ export const studioCopy = {
     march: "Guida il re attraverso 20 tappe, libera gli alleati e riconquista la fortezza."
   },
   hr: {
+    gridmateSocial: "GridMate Chess na društvenim mrežama",
     carouselLabel: "Istaknute igre",
     nextGame: "Sljedeća igra",
     previousGame: "Prethodna igra",
@@ -351,6 +358,7 @@ export const studioCopy = {
     march: "Provedi kralja kroz 20 razina, oslobodi saveznike i vrati utvrdu."
   },
   pl: {
+    gridmateSocial: "GridMate Chess w mediach społecznościowych",
     carouselLabel: "Polecane gry",
     nextGame: "Następna gra",
     previousGame: "Poprzednia gra",
@@ -401,6 +409,7 @@ export const studioCopy = {
     march: "Przeprowadź króla przez 20 etapów, uwolnij sojuszników i odzyskaj twierdzę."
   },
   cs: {
+    gridmateSocial: "GridMate Chess na sociálních sítích",
     carouselLabel: "Doporučené hry",
     nextGame: "Další hra",
     previousGame: "Předchozí hra",
@@ -451,6 +460,7 @@ export const studioCopy = {
     march: "Proveď krále 20 etapami, osvoboď spojence a získej zpět pevnost."
   },
   nl: {
+    gridmateSocial: "GridMate Chess op sociale media",
     carouselLabel: "Uitgelichte spellen",
     nextGame: "Volgend spel",
     previousGame: "Vorig spel",
@@ -501,6 +511,7 @@ export const studioCopy = {
     march: "Leid de koning door 20 etappes, bevrijd je bondgenoten en herover het fort."
   },
   tr: {
+    gridmateSocial: "Sosyal medyada GridMate Chess",
     carouselLabel: "Öne çıkan oyunlar",
     nextGame: "Sonraki oyun",
     previousGame: "Önceki oyun",
@@ -551,6 +562,7 @@ export const studioCopy = {
     march: "Şahı 20 bölümden geçir, müttefiklerini kurtar ve kaleyi geri al."
   },
   ru: {
+    gridmateSocial: "GridMate Chess в соцсетях",
     carouselLabel: "Избранные игры",
     nextGame: "Следующая игра",
     previousGame: "Предыдущая игра",
@@ -601,6 +613,7 @@ export const studioCopy = {
     march: "Проведи короля через 20 этапов, освободи союзников и верни крепость."
   },
   uk: {
+    gridmateSocial: "GridMate Chess у соцмережах",
     carouselLabel: "Рекомендовані ігри",
     nextGame: "Наступна гра",
     previousGame: "Попередня гра",
@@ -651,6 +664,7 @@ export const studioCopy = {
     march: "Проведи короля через 20 етапів, звільни союзників і поверни фортецю."
   },
   ar: {
+    gridmateSocial: "GridMate Chess على مواقع التواصل",
     carouselLabel: "ألعاب مميزة",
     nextGame: "اللعبة التالية",
     previousGame: "اللعبة السابقة",
@@ -701,6 +715,7 @@ export const studioCopy = {
     march: "قد الملك عبر ٢٠ مرحلة وحرّر حلفاءك واستعد القلعة."
   },
   hi: {
+    gridmateSocial: "सोशल मीडिया पर GridMate Chess",
     carouselLabel: "चुनिंदा खेल",
     nextGame: "अगला खेल",
     previousGame: "पिछला खेल",
@@ -751,6 +766,7 @@ export const studioCopy = {
     march: "राजा को 20 पड़ावों से पार ले जाएँ, साथियों को आज़ाद कराएँ और किला वापस जीतें।"
   },
   zh: {
+    gridmateSocial: "GridMate Chess 社交平台",
     carouselLabel: "精选游戏",
     nextGame: "下一个游戏",
     previousGame: "上一个游戏",
@@ -801,6 +817,7 @@ export const studioCopy = {
     march: "带领国王闯过20关，解救盟友，夺回要塞。"
   },
   ja: {
+    gridmateSocial: "GridMate Chess 公式SNS",
     carouselLabel: "注目のゲーム",
     nextGame: "次のゲーム",
     previousGame: "前のゲーム",
@@ -851,6 +868,7 @@ export const studioCopy = {
     march: "王を導いて全20ステージを進み、仲間を救い出して砦を取り戻そう。"
   },
   ko: {
+    gridmateSocial: "GridMate Chess 소셜 미디어",
     carouselLabel: "추천 게임",
     nextGame: "다음 게임",
     previousGame: "이전 게임",

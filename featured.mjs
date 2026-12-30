@@ -1,32 +1,44 @@
-// The featured games share the catalog's links, copy and cover art.
-const scenes = {
-  checkers: { logo: 'damas' },
-  pets: {},
-  solitaire: { logo: 'solitaire-logo', backdrop: 'solitaire-horizon' },
-  checkmate: { logo: 'checkmate', backdrop: 'arena' },
-  frontline: { logo: 'frontline', backdrop: 'front' },
-  march: { logo: 'march-logo', backdrop: 'bridge-story' },
-};
-
-function photo(name, style) {
+// Each size is a complete screenshot. Never expose a partially downloaded board.
+function photo(id, small = false) {
   const image = new Image();
   image.alt = '';
-  image.className = style;
   image.draggable = false;
-  image.fetchPriority = 'low';
-  image.src = '/art/' + name + '.webp';
+  image.fetchPriority = small ? 'high' : 'auto';
+  image.src = '/art/previews/' + id + (small ? '-sm.webp' : '.webp');
   return image;
 }
 
-function sceneFor(id) {
-  const scene = document.createElement('div');
-  scene.className = 'scene ' + id;
-  scene.setAttribute('aria-hidden', 'true');
-  const {logo, backdrop} = scenes[id];
-  if (backdrop) scene.append(photo(backdrop, 'backdrop'));
-  if (logo) scene.append(photo(logo, 'game-logo'));
-  scene.append(photo(id + '-game', 'gameplay'));
-  return scene;
+function preparePreview(slide) {
+  const {id, scene, thumb} = slide;
+  const full = scene.querySelector('img') || photo(id);
+  full.className = 'gameplay';
+  full.hidden = !full.complete || !full.naturalWidth;
+  if (!full.parentElement) scene.append(full);
+
+  const smallReady = thumb.decode().then(() => {
+    scene.style.backgroundImage = 'url("' + thumb.src + '")';
+  });
+  const fullReady = full.decode().then(() => {
+    full.hidden = false;
+  });
+  // A failed thumbnail must work even if it fails after the full image loads.
+  Promise.allSettled([smallReady, fullReady]).then(([small, large]) => {
+    if (small.status === 'rejected' && large.status === 'fulfilled') thumb.src = full.src;
+  });
+  // If neither preview is available, use the original gameplay capture.
+  slide.loading = Promise.any([smallReady, fullReady]).catch(async () => {
+    thumb.hidden = true;
+    full.src = '/art/' + (id === 'chess' ? 'lotus' : id) + '-game.webp';
+    full.classList.add('original');
+    try {
+      await full.decode();
+      full.hidden = false;
+      thumb.src = full.src;
+      thumb.hidden = false;
+    } catch {
+      scene.classList.add('unavailable');
+    }
+  }).then(() => { slide.loading = null; });
 }
 
 function setTitle(node, name, id) {
@@ -45,46 +57,49 @@ export function setupFeatured(hero, cards) {
   const controls = get('.slider-controls');
   const toggle = get('.autoplay');
   const indicator = get('.sr-only');
-  const cover = new Image();
-  cover.src = '/gridmate-061-scene.webp';
-  cover.alt = '';
   const heading = get('h1');
   const firstTitle = document.createElement('span');
   firstTitle.append(...heading.childNodes);
   heading.append(firstTitle);
   const slides = [{
     id: 'chess', name: 'GridMate Chess', link: new URL(play.href),
-    title: firstTitle, lead: get('.lede'), scene: get('.scene'), thumb: cover,
+    title: firstTitle, lead: get('.lede'), scene: get('.scene'), thumb: photo('chess', true),
   }];
 
   for (const card of cards) {
     const copy = card.querySelector('p');
     const id = copy.dataset.i18n;
-    if (!scenes[id]) continue;
     const title = document.createElement('span');
     title.dir = 'auto';
     const lead = copy.cloneNode(true);
     lead.className = 'lede';
-    const scene = sceneFor(id);
+    const scene = document.createElement('div');
+    scene.className = 'scene ' + id;
+    scene.setAttribute('aria-hidden', 'true');
     heading.append(title);
     get('.descriptions').append(lead);
     preview.append(scene);
-    slides.push({id, card, title, lead, scene, thumb: card.querySelector('.cover').cloneNode(true)});
+    slides.push({id, card, title, lead, scene, thumb: photo(id, true)});
   }
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let strings;
   let active = 0;
+  let requested = 0;
   let paused = motion.matches;
   let visible = true;
   let hovering = false;
   let timer;
   let touch;
 
+  function canRotate() {
+    const reading = preview.matches(':focus') || play.matches(':focus');
+    return !paused && !hovering && !reading && !touch && visible && !document.hidden;
+  }
+
   function schedule() {
     clearTimeout(timer);
-    const reading = preview.matches(':focus') || play.matches(':focus');
-    if (paused || hovering || reading || touch || !visible || document.hidden) return;
+    if (!canRotate() || requested !== active) return;
     timer = setTimeout(() => show(active + 1), active === 0 ? 8000 : 6000);
   }
 
@@ -97,8 +112,19 @@ export function setupFeatured(hero, cards) {
   }
 
   function show(index, manual = false) {
-    active = (index + slides.length) % slides.length;
-    const current = slides[active];
+    requested = (index + slides.length) % slides.length;
+    const current = slides[requested];
+    if (requested !== active && current.loading) {
+      clearTimeout(timer);
+      preview.setAttribute('aria-busy', 'true');
+      current.loading.then(() => {
+        if (slides[requested] !== current) return;
+        show(manual || canRotate() ? requested : active, manual);
+      });
+      return;
+    }
+    preview.removeAttribute('aria-busy');
+    active = requested;
     for (const slide of slides) {
       const selected = current === slide;
       for (const part of [slide.title, slide.lead, slide.scene]) part.classList.toggle('active', selected);
@@ -115,6 +141,7 @@ export function setupFeatured(hero, cards) {
   }
 
   for (const [i, slide] of slides.entries()) {
+    preparePreview(slide);
     const button = document.createElement('button');
     button.className = 'selector ' + slide.id;
     button.type = 'button';
@@ -125,8 +152,8 @@ export function setupFeatured(hero, cards) {
   }
   controls.hidden = false;
 
-  get('.previous').addEventListener('click', () => show(active - 1, true));
-  get('.next').addEventListener('click', () => show(active + 1, true));
+  get('.previous').addEventListener('click', () => show(requested - 1, true));
+  get('.next').addEventListener('click', () => show(requested + 1, true));
   toggle.addEventListener('click', () => setPaused(!paused));
   get('.showcase').addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -135,8 +162,8 @@ export function setupFeatured(hero, cards) {
     event.preventDefault();
     if (event.key === 'Home') show(0, true);
     else if (event.key === 'End') show(slides.length - 1, true);
-    else show(active + (event.key === forward ? 1 : -1), true);
-    if (event.target.closest('.selector')) slides[active].button.focus({preventScroll:true});
+    else show(requested + (event.key === forward ? 1 : -1), true);
+    if (event.target.closest('.selector')) slides[requested].button.focus({preventScroll:true});
   });
   for (const link of document.querySelectorAll('a[href="#inicio"]')) {
     link.addEventListener('click', () => show(0, true));
@@ -166,7 +193,7 @@ export function setupFeatured(hero, cards) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       suppressTap = true;
       if (event.cancelable) event.preventDefault();
-      show(active + (dx < 0 ? 1 : -1) * (document.dir === 'rtl' ? -1 : 1), true);
+      show(requested + (dx < 0 ? 1 : -1) * (document.dir === 'rtl' ? -1 : 1), true);
     } else schedule();
   }, {passive:false});
   preview.addEventListener('touchcancel', () => { touch = null; schedule(); });
@@ -193,6 +220,7 @@ export function setupFeatured(hero, cards) {
       }
       slide.button.setAttribute('aria-label', slide.name);
       slide.button.title = slide.name;
+      slide.scene.dataset.game = slide.name;
     }
     setPaused(paused);
     show(active);
