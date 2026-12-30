@@ -63,6 +63,10 @@
   </header>
   <main>
     <section class="hero" aria-label="Juegos destacados" data-i18n-aria="carouselLabel">
+      <picture class="kitchen" aria-hidden="true">
+        <source media="(max-width: 740px)" srcset="/art/kitchen-small.webp">
+        <img src="/art/kitchen.webp" width="2172" height="724" alt="" fetchpriority="high">
+      </picture>
       <div class="wrap hero-content">
         <div class="pitch">
           <p class="special"><svg class="icon i-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 7 1-5 5 1.2 7-6.3-3.4-6.3 3.4 1.2-7-5-5 7-1Z" fill="currentColor" stroke-width="1.5"/></svg><span data-i18n="houseSpecial">Especial de la casa</span></p>
@@ -74,109 +78,119 @@
           </div>
         </div>
         <div class="showcase">
-          <a class="game-preview" href="https://gridmatechess.com/app/play" data-gridmate aria-label="Jugar ahora · GridMate Chess" dir="ltr" draggable="false">
-            <div class="scene chess active" aria-hidden="true">
-              <img class="gameplay" src="/art/previews/chess.webp" width="1248" height="702" alt="" fetchpriority="high">
+          <picture class="tray" aria-hidden="true">
+            <source media="(max-width: 960px)" srcset="/art/serving-tray-small.webp">
+            <img src="/art/serving-tray.webp" width="1584" height="576" alt="" fetchpriority="high">
+          </picture>
+          <div class="device">
+            <a class="game-preview" href="https://gridmatechess.com/app/play" data-gridmate aria-label="Jugar ahora · GridMate Chess" dir="ltr" draggable="false">
+              <div class="scene chess active" aria-hidden="true">
+                <img class="gameplay" src="/art/previews/chess.webp" width="1248" height="702" alt="" fetchpriority="high">
+              </div>
+            </a>
+            <div class="slider-controls" hidden>
+              <button type="button" class="round autoplay" aria-label="Pausar carrusel">
+                <svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+                <svg class="icon resume" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3 21 12 5 21Z"/></svg>
+              </button>
+              <div class="selectors"></div>
+              <button type="button" class="round previous" data-i18n-aria="previousGame" aria-label="Juego anterior">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+              </button>
+              <button type="button" class="round next" data-i18n-aria="nextGame" aria-label="Juego siguiente">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+              <span class="sr-only" aria-live="polite"></span>
             </div>
-          </a>
-          <div class="slider-controls" hidden>
-            <button type="button" class="round autoplay" aria-label="Pausar carrusel">
-              <svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
-              <svg class="icon resume" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3 21 12 5 21Z"/></svg>
-            </button>
-            <div class="selectors"></div>
-            <button type="button" class="round previous" data-i18n-aria="previousGame" aria-label="Juego anterior">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-            </button>
-            <button type="button" class="round next" data-i18n-aria="nextGame" aria-label="Juego siguiente">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-            </button>
-            <span class="sr-only" aria-live="polite"></span>
           </div>
         </div>
       </div>
     </section>
     <div class="checks" aria-hidden="true"></div>
-    <section class="wrap catalog" id="minijuegos" aria-labelledby="game-menu">
-      <div class="section-heading">
-        <h2 id="game-menu"><svg class="icon i-game" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8c3 0 4.2 2 5 5l1.4 6.8c.6 3.3-2.8 4.1-4.7 2.3L15 16H9l-2.7 3.1c-1.9 1.8-5.3 1-4.7-2.3L3 10c.8-3 2-5 5-5Z" fill="var(--gold)" stroke-width="1.8"/><path d="M6 11h4M8 9v4M15 12h.1M18 10h.1" /></svg><span data-i18n="games">Minijuegos</span></h2>
-        <a href="https://gridmatechess.com/app/minigames" class="inline-link" data-gridmate><span data-i18n="allGames">Ver todos</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      </div>
-      <div class="game-grid">
-        <a class="game checkers" href="https://gridmatechess.com/app/minigames/checkers" data-gridmate aria-labelledby="checkers-name checkers-play">
-          <div class="cover">
-            <img class="cover-art" src="/art/damas.webp" alt="" width="800" height="450" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3 id="checkers-name" data-i18n="checkersTitle">Damas</h3>
-            <p data-i18n="checkers">Juega en línea con amigos de la web y Discord.</p>
-            <span class="card-action" id="checkers-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-        <a class="game pets" href="https://gridmatechess.com/app/minigames/pets-play-chess" data-gridmate aria-labelledby="pets-name pets-play">
-          <div class="cover">
-            <img class="cover-art" src="/art/pets.webp" alt="" width="800" height="450" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3 id="pets-name" dir="ltr">Pets Play Chess?!</h3>
-            <p data-i18n="pets">Enfréntate a ocho mascotas en un torneo de ajedrez que dura toda la noche.</p>
-            <span class="card-action" id="pets-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-        <a class="game solitaire" href="https://gridmatechess.com/app/minigames/solitaire" data-gridmate aria-labelledby="solitaire-name solitaire-play">
-          <div class="cover">
-            <img class="cover-art" src="/art/solitaire.webp" alt="" width="800" height="450" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3 id="solitaire-name" dir="ltr">Solitaire</h3>
-            <p data-i18n="solitaire">Captura una pieza en cada jugada hasta que quede solo una.</p>
-            <span class="card-action" id="solitaire-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-        <a class="game checkmate" href="https://gridmatechess.com/app/minigames/checkmate-move" data-gridmate aria-labelledby="checkmate-name checkmate-play">
-          <div class="cover">
-            <img class="cover-art" src="/art/arena.webp" alt="" width="800" height="450" loading="lazy">
-            <img class="cover-logo" src="/art/checkmate.webp" alt="" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3 id="checkmate-name" dir="ltr">Checkmate Move</h3>
-            <p data-i18n="checkmate">Resuelve mates en una o dos jugadas con blancas y negras.</p>
-            <span class="card-action" id="checkmate-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-        <a class="game frontline" href="https://gridmatechess.com/app/minigames/frontline-soldiers" data-gridmate aria-labelledby="frontline-name frontline-play">
-          <div class="cover">
-            <img class="cover-art" src="/art/front.webp" alt="" width="800" height="450" loading="lazy">
-            <img class="cover-logo" src="/art/frontline.webp" alt="" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3 id="frontline-name" dir="ltr">Frontline Soldiers</h3>
-            <p data-i18n="frontline">Juega ocho desafíos de ajedrez contra la CPU.</p>
-            <span class="card-action" id="frontline-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-        <a class="game march" href="https://gridmatechess.com/app/minigames/kings-march" data-gridmate aria-labelledby="march-name march-play">
-          <div class="cover">
-            <img class="cover-art" src="/art/march.webp" alt="" width="800" height="450" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3 id="march-name" data-i18n="marchTitle">La marcha del rey</h3>
-            <p data-i18n="march">Guía al rey por 20 etapas, libera a tus aliados y recupera la fortaleza.</p>
-            <span class="card-action" id="march-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-      </div>
-    </section>
-    <section id="gridcoins" class="wrap coin-shop" aria-labelledby="coin-title">
-      <div>
-        <h2 id="coin-title">GridCoins</h2>
-        <p data-i18n="coinsLead">Personaliza tus piezas y tableros o usa pistas en los minijuegos.</p>
-        <a class="button primary" href="https://gridmatechess.com/app/gridcoins" data-gridmate><span data-i18n="buyCoins">Comprar GridCoins</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <small data-i18n="coinsSignIn">Inicia sesión en GridMate para comprar y comprobar el precio final en Xsolla.</small>
-      </div>
-      <img src="/art/mountain.webp" alt="" loading="lazy">
-    </section>
+    <div class="menu-wall">
+      <section class="wrap catalog" id="minijuegos" aria-labelledby="game-menu">
+        <p class="kicker" data-i18n="menuToday">El menú de hoy</p>
+        <div class="section-heading">
+          <h2 id="game-menu"><svg class="icon i-game" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8c3 0 4.2 2 5 5l1.4 6.8c.6 3.3-2.8 4.1-4.7 2.3L15 16H9l-2.7 3.1c-1.9 1.8-5.3 1-4.7-2.3L3 10c.8-3 2-5 5-5Z" fill="var(--gold)" stroke-width="1.8"/><path d="M6 11h4M8 9v4M15 12h.1M18 10h.1" /></svg><span data-i18n="games">Minijuegos</span></h2>
+          <a href="https://gridmatechess.com/app/minigames" class="inline-link" data-gridmate><span data-i18n="allGames">Ver todos</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="game-grid">
+          <a class="game checkers" href="https://gridmatechess.com/app/minigames/checkers" data-gridmate aria-labelledby="checkers-name checkers-play">
+            <div class="cover">
+              <img class="cover-art" src="/art/damas.webp" alt="" width="800" height="450" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3 id="checkers-name" data-i18n="checkersTitle">Damas</h3>
+              <p data-i18n="checkers">Juega en línea con amigos de la web y Discord.</p>
+              <span class="card-action" id="checkers-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            </div>
+          </a>
+          <a class="game pets" href="https://gridmatechess.com/app/minigames/pets-play-chess" data-gridmate aria-labelledby="pets-name pets-play">
+            <div class="cover">
+              <img class="cover-art" src="/art/pets.webp" alt="" width="800" height="450" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3 id="pets-name" dir="ltr">Pets Play Chess?!</h3>
+              <p data-i18n="pets">Enfréntate a ocho mascotas en un torneo de ajedrez que dura toda la noche.</p>
+              <span class="card-action" id="pets-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            </div>
+          </a>
+          <a class="game solitaire" href="https://gridmatechess.com/app/minigames/solitaire" data-gridmate aria-labelledby="solitaire-name solitaire-play">
+            <div class="cover">
+              <img class="cover-art" src="/art/solitaire.webp" alt="" width="800" height="450" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3 id="solitaire-name" dir="ltr">Solitaire</h3>
+              <p data-i18n="solitaire">Captura una pieza en cada jugada hasta que quede solo una.</p>
+              <span class="card-action" id="solitaire-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            </div>
+          </a>
+          <a class="game checkmate" href="https://gridmatechess.com/app/minigames/checkmate-move" data-gridmate aria-labelledby="checkmate-name checkmate-play">
+            <div class="cover">
+              <img class="cover-art" src="/art/arena.webp" alt="" width="800" height="450" loading="lazy">
+              <img class="cover-logo" src="/art/checkmate.webp" alt="" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3 id="checkmate-name" dir="ltr">Checkmate Move</h3>
+              <p data-i18n="checkmate">Resuelve mates en una o dos jugadas con blancas y negras.</p>
+              <span class="card-action" id="checkmate-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            </div>
+          </a>
+          <a class="game frontline" href="https://gridmatechess.com/app/minigames/frontline-soldiers" data-gridmate aria-labelledby="frontline-name frontline-play">
+            <div class="cover">
+              <img class="cover-art" src="/art/front.webp" alt="" width="800" height="450" loading="lazy">
+              <img class="cover-logo" src="/art/frontline.webp" alt="" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3 id="frontline-name" dir="ltr">Frontline Soldiers</h3>
+              <p data-i18n="frontline">Juega ocho desafíos de ajedrez contra la CPU.</p>
+              <span class="card-action" id="frontline-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            </div>
+          </a>
+          <a class="game march" href="https://gridmatechess.com/app/minigames/kings-march" data-gridmate aria-labelledby="march-name march-play">
+            <div class="cover">
+              <img class="cover-art" src="/art/march.webp" alt="" width="800" height="450" loading="lazy">
+            </div>
+            <div class="card-content">
+              <h3 id="march-name" data-i18n="marchTitle">La marcha del rey</h3>
+              <p data-i18n="march">Guía al rey por 20 etapas, libera a tus aliados y recupera la fortaleza.</p>
+              <span class="card-action" id="march-play"><span data-i18n="play">Jugar</span><svg class="icon i-right" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section id="gridcoins" class="wrap coin-shop" aria-labelledby="coin-title">
+        <div>
+          <h2 id="coin-title">GridCoins</h2>
+          <p data-i18n="coinsLead">Personaliza tus piezas y tableros o usa pistas en los minijuegos.</p>
+          <a class="button primary" href="https://gridmatechess.com/app/gridcoins" data-gridmate><span data-i18n="buyCoins">Comprar GridCoins</span><svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <small data-i18n="coinsSignIn">Inicia sesión en GridMate para comprar y comprobar el precio final en Xsolla.</small>
+        </div>
+        <img src="/art/mountain.webp" alt="" loading="lazy">
+      </section>
+    </div>
     <section class="studio" id="estudio" aria-labelledby="studio-title">
+      <img class="diner" src="/art/diner.webp" width="1672" height="941" loading="lazy" alt="">
       <div class="wrap two-cols">
         <div>
           <div class="kicker"><svg class="icon i-factory" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V4h4l1 9 7-5v5l7-5v13zM8 17h1m4 0h1m4 0h1"/></svg> Noke Games</div>

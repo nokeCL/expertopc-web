@@ -28,7 +28,7 @@ test('the main project, the six direct game links, shop, support and archived pr
   assert.deepEqual([...html.matchAll(/href="https:\/\/gridmatechess\.com\/app\/minigames\/([^"]+)"/g)].map(m=>m[1]),
     ['checkers','pets-play-chess','solitaire','checkmate-move','frontline-soldiers','kings-march']);
   assert.equal(html.match(/class="cover-art"/g).length, 6);
-  for(const [,src] of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g))
+  for(const [,src] of html.matchAll(/(?:src|srcset|href)="(\/[^"#]+)"/g))
     assert.ok(existsSync(new URL('.'+src,import.meta.url)),src);
   assert.doesNotMatch(html,/prototipos vivos|Beta 0\.|gridmate-011-news|<iframe/i);
   const support = html.slice(html.indexOf('id="apoyar"'));
@@ -57,6 +57,21 @@ test('featured art is local and the first image links to the playable GridMate a
       const image = readFileSync(new URL(file, import.meta.url));
       assert.equal(image.toString('ascii', 8, 12), 'WEBP', file);
       assert.equal(image.readUInt32LE(4) + 8, image.length, file + ' is truncated');
+    }
+  }
+});
+
+test('the kitchen and tray have complete local assets for both screen sizes', () => {
+  const images = [...html.matchAll(/<picture class="(kitchen|tray)"[^>]*>([\s\S]*?)<\/picture>/g)];
+  assert.equal(images.length, 2);
+  for (const [,name,body] of images) {
+    const sources = [...body.matchAll(/(?:srcset|src)="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(sources).size, 2, name);
+    for (const path of sources) {
+      const asset = readFileSync(new URL('.'+path, import.meta.url));
+      assert.equal(asset.toString('ascii',8,12), 'WEBP');
+      assert.equal(asset.readUInt32LE(4)+8, asset.length, path);
+      if (name === 'tray') assert.ok(asset.includes('ALPH'), 'transparent tray ' + path);
     }
   }
 });

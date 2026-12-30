@@ -13,6 +13,8 @@ La portada pública de Noke Games está en https://nokegames.vercel.app/. El sit
 
 ## Carrusel de juegos
 
+La cocina y la bandeja con papas son composiciones de ImageGen basadas en el emblema de Noke Games. Sus archivos WebP en `art/` tienen versiones pequeñas para celulares. El salón del estudio reutiliza `diner.webp` de SpinSheet. La pantalla y los controles de la bandeja siguen siendo HTML interactivo, con gestos en toda la bandeja. El movimiento de los fondos solo se activa cuando el navegador permite animaciones vinculadas al desplazamiento y el visitante no ha pedido reducir el movimiento.
+
 `featured.mjs` toma los destinos y las fichas del catálogo. La imagen y «Jugar ahora» comparten destino e idioma. GridMate Chess abre el carrusel durante ocho segundos y los seis minijuegos se turnan cada seis segundos. Admite selección, deslizamiento, teclado y pausa. La rotación se detiene fuera de pantalla y con el puntero o el foco en un enlace de juego. Con movimiento reducido, comienza en pausa.
 
 Las vistas de `art/previews` son capturas completas del carrusel anterior (`8238619`) sin borde ni controles. Cada una tiene una versión de 320 × 180 para la miniatura y otra de 1248 × 702. El carrusel espera a que una versión se pueda mostrar antes de cambiar el enlace y la escena. Si fallan ambas, usa la captura original de la partida.

@@ -53,6 +53,7 @@ function setTitle(node, name, id) {
 export function setupFeatured(hero, cards) {
   const get = selector => hero.querySelector(selector);
   const preview = get('.game-preview');
+  const showcase = get('.showcase');
   const play = get('.actions .primary');
   const controls = get('.slider-controls');
   const toggle = get('.autoplay');
@@ -155,7 +156,7 @@ export function setupFeatured(hero, cards) {
   get('.previous').addEventListener('click', () => show(requested - 1, true));
   get('.next').addEventListener('click', () => show(requested + 1, true));
   toggle.addEventListener('click', () => setPaused(!paused));
-  get('.showcase').addEventListener('keydown', event => {
+  showcase.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const forward = document.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
     if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
@@ -180,12 +181,13 @@ export function setupFeatured(hero, cards) {
     if (event.target !== toggle && event.target.matches(':focus-visible')) setPaused(true);
   });
   let suppressTap = false;
-  preview.addEventListener('touchstart', event => {
+  // A swipe can start anywhere on the tray, including beside the screen.
+  showcase.addEventListener('touchstart', event => {
     suppressTap = false;
-    touch = event.touches.length === 1 ? event.touches[0] : null;
+    touch = event.touches.length === 1 && !event.target.closest('button') ? event.touches[0] : null;
     schedule();
   }, {passive:true});
-  preview.addEventListener('touchend', event => {
+  showcase.addEventListener('touchend', event => {
     if (!touch) return;
     const dx = event.changedTouches[0].clientX - touch.clientX;
     const dy = event.changedTouches[0].clientY - touch.clientY;
@@ -196,7 +198,7 @@ export function setupFeatured(hero, cards) {
       show(requested + (dx < 0 ? 1 : -1) * (document.dir === 'rtl' ? -1 : 1), true);
     } else schedule();
   }, {passive:false});
-  preview.addEventListener('touchcancel', () => { touch = null; schedule(); });
+  showcase.addEventListener('touchcancel', () => { touch = null; schedule(); });
   preview.addEventListener('click', event => {
     if (suppressTap && event.detail) event.preventDefault();
     suppressTap = false;
